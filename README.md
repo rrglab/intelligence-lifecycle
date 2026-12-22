@@ -37,18 +37,71 @@ Eleven probes sample behaviour; they do not cover it. A
 suspected-silent-change event can say that behaviour moved, never
 which hidden dimension moved it.
 
+## The diagnostic profile
+
+A probe failure at the frozen envelope conflates three different
+facts: behavioural competence (given room to answer, the delivery
+answers wrong), the delivery's resource constraints (the answer
+exists but the envelope does not let it out), and the actually
+delivered result at the qualified configuration. The Salad gateway
+baseline made the conflation concrete: Qwen3.5-9B is served with a
+separate `reasoning` field whose trace consumes the frozen 160-token
+completion budget before any content is emitted, so nine of eleven
+probes failed deterministically without the named behaviour ever
+being reached. Classifying that as competence failure would be a
+measurement error.
+
+`diagnostic.py` (format `ili-diagnostic/1`) separates the three. It
+runs the same frozen probes, byte-identical prompts and checks,
+across a declared ladder of completion-token envelopes anchored at
+the frozen baseline envelope (160, then 512, then 1024; everything
+else identical), and classifies each probe:
+
+* **DELIVERED**: passes at the baseline envelope.
+* **RESOURCE_BOUND**: fails at the baseline envelope, passes when
+  the envelope is raised; the mechanism observed at the failing
+  envelope is named (for example the reasoning field consuming the
+  budget, detected from the response structure).
+* **BEHAVIOUR**: fails at every envelope on the ladder, with what
+  was observed at the top envelope named exactly.
+* **UNMEASURED**: the baseline-envelope call itself errored.
+
+The profile is diagnostic only, and that is enforced structurally,
+not by convention: it takes no delivery record as input, imports
+nothing from `ili.py`, performs no file writes, and emits a format
+no qualification path reads. It cannot alter a baseline of record
+or a qualification status; the frozen baseline stays exactly as it
+is, and the ladder's first envelope is required to equal it. First
+runs (2026-12-22, in `qualification/diagnostic-salad.json` and
+`qualification/diagnostic-local.json`): on Salad, P-02 and P-06 are
+DELIVERED, five probes are RESOURCE_BOUND (they pass at 512), and
+four are BEHAVIOUR by the ladder's definition, with the mechanism
+named exactly: their reasoning traces still consume the full
+1024-token envelope, so content is never emitted within the ladder.
+On the local delivery the same profile shows no resource binding at
+all: nine probes DELIVERED, and the two known baseline failures
+(P-08, P-10) fail on content actually delivered at every envelope,
+which is what a behavioural failure looks like when it is one.
+
 ## Contents
 
 * `ili.py`, `probes.py`, `probes.json`: the instrument (delivery
   record, fingerprint, change classes, qualification evidence gate,
   cost lines, behavioural probes, baseline distribution).
-* `test_ili.py`, `test_ili_qualification.py`: the test suites.
+* `diagnostic.py`: the diagnostic profile (three-factor probe
+  classification across a resource-envelope ladder; diagnostic
+  only, structurally incapable of altering a record).
+* `test_ili.py`, `test_ili_qualification.py`,
+  `test_ili_diagnostic.py`: the test suites.
 * `baseline/`: the qualified record for REHT's local Qwen3-VL-2B
   delivery on reht-vps, its qualification evidence and qualification
   object.
 * `qualification/`: the baseline distribution (N=5), the nine-dimension
   change-injection results, the external-delivery attempts with exact
-  blockers, and the Intelligence Accounting postings.
+  blockers, the Intelligence Accounting postings, and the
+  diagnostic-profile runs against the Salad and local deliveries
+  (`run_diagnostic_salad.py`, `run_diagnostic_local.py` are the
+  runners).
 * `integration/`: the JevRouter delivery-qualification integration
   (landed in the operative JevRouter checkout) and its tests.
 * `institution/`: the 12-month Intelligence Lifecycle Agreement, the

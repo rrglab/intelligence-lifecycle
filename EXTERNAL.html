@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ILI External Deliveries, Second Pass, 2026-12-22</title>
+<style>
+body { font-family: Georgia, serif; line-height: 1.25; color: #111; max-width: 62em; margin: 2em auto; padding: 0 1em; }
+h1, h2, h3 { font-family: Helvetica, Arial, sans-serif; line-height: 1.15; }
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #999; padding: 0.3em 0.6em; text-align: left; vertical-align: top; }
+code { font-family: Menlo, monospace; font-size: 0.9em; }
+.status { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Intelligence Lifecycle Intelligence: External Deliveries, Second Pass</h1>
+<p><span class="status">Status: EXPERIMENTAL. 0 external deliveries run in
+this pass. No delivery record was fabricated for an unreachable
+delivery.</span></p>
+<p>Follow-up to the qualification build's step 5 (0 of 2 reachable), on
+njål's order of 2026-12-22 10:59 CET: fix the access gap, and check two
+routes the first pass did not consider, Salad and Google Colab. Probe
+material is the frozen synthetic ili-probes/1 set; it contains no REHT
+content, and no route in this pass was stopped on data terms.</p>
+
+<h2>Plugsky: API facts established, key still the only blocker</h2>
+<p>From Plugsky's own documentation (plugsky.com/docs and
+plugsky.com/free-api-key, read 2026-12-22):</p>
+<table>
+<tr><th>Fact</th><th>Value</th></tr>
+<tr><td>API base URL</td><td><code>https://api.plugsky.com/v1</code>
+(host <code>api.plugsky.com</code>; <code>https://plugsky.com/v1</code>
+is a documented alias)</td></tr>
+<tr><td>Key presentation</td><td><code>Authorization: Bearer &lt;key&gt;</code>
+(bearer-token API keys, project-scoped; keys begin
+<code>sk-live-</code>)</td></tr>
+<tr><td>Chat completions path</td><td><code>POST /v1/chat/completions</code>
+(OpenAI-compatible)</td></tr>
+<tr><td>FREE tier model IDs</td><td><code>plugsky-micro</code> (text,
+NVIDIA Nemotron 3.5 Lightning 30B A3B serving engine) and
+<code>plugsky-lite</code> (vision-capable Nano Omni engine)</td></tr>
+<tr><td>FREE limits (published)</td><td>100 requests/day, 50,000
+tokens/day, max 2,000 output tokens per request; the N = 5 baseline
+distribution (about 55 probe calls, a few thousand tokens) fits inside
+one day of the free tier</td></tr>
+</table>
+<p>Secure-storage card parameters, ready to issue: provider slug
+<code>plugsky</code>, API host <code>api.plugsky.com</code>, auth scheme
+api_key, placement bearer_header. Once the key is in secure storage, the
+baseline distribution runs unchanged. Source-class map that will apply
+(recorded in the first pass): model, memory, accumulated competence and
+economics provider-declared; harness, system instructions, tools and
+context processing observed-only; requalification self-controlled.</p>
+
+<h2>Salad: real historical use, no key reachable by any agent route</h2>
+<p>Access state, verified 2026-12-22 on reht-vps and in the workspace:</p>
+<ul>
+<li>Salad is a genuinely used route, not a paper account. The VPS holds
+an extensive Salad operations line (organization
+<code>valoresearch</code>, project <code>exup</code>): container-group
+jobs for the Synapse/EXUP experiments and 192 Salad AI Gateway model
+calls in the completed NEO-12 pilot (October 2026).</li>
+<li>The control code loads two distinct keys, both from the process
+environment or the operator's private <code>~/.env</code>:
+<code>SALAD_CLOUD_API_KEY</code> (admin API,
+<code>https://api.salad.com/api/public</code>, header
+<code>Salad-Api-Key</code>) and <code>SALAD_AI_GATEWAY_API_KEY</code>
+(inference, see below).</li>
+<li>Neither key is reachable now: <code>~/.env</code> does not exist for
+the <code>reht</code> user or for root on reht-vps, neither variable is
+set in any inspected environment, and Muse's secure storage holds no
+Salad credential (checked 2026-12-22).</li>
+<li>A Salad admin credential does exist as a secret of njål's deployed
+Cloudflare Worker control path (documented in his own
+SALAD_CLOUD_CONTROL anchor, 2026-10-10), but that path's command
+surface is status, start and stop of existing container groups via a
+KV command queue. It holds no AI Gateway key, cannot deploy a new
+inference endpoint, and cannot serve chat completions to the probe
+set.</li>
+<li>Salad has no free tier. The AI Gateway is pay-per-token and the
+Container Engine bills hourly, so any run spends against the account,
+which this order excludes independently of the key question.</li>
+</ul>
+<p>API facts, from Salad's own documentation (docs.salad.com, read
+2026-12-22), for the day the key is supplied: the inference route is
+the Salad AI Gateway, OpenAI-compatible at
+<code>https://ai.salad.cloud/v1</code>, chat completions at
+<code>POST /v1/chat/completions</code>, authenticated with an
+organization-specific AI Gateway key sent as
+<code>Authorization: Bearer &lt;key&gt;</code> (expressly not the
+account API key and not the <code>Salad-Api-Key</code> header). Current
+catalogue model IDs include <code>qwen3.6-35b-a3b</code>,
+<code>qwen3.6-27b</code>, <code>qwen3.5-35b-a3b</code> and
+<code>qwen3.5-9b</code>. The admin API for container groups is
+<code>https://api.salad.com/api/public</code> with the
+<code>Salad-Api-Key</code> header; a self-hosted container group
+exposes its own <code>&lt;endpoint&gt;.salad.cloud</code> URL with the
+same header when gateway auth is enabled.</p>
+<p><span class="status">Blocker (Salad):</span> njål supplies the
+organization's AI Gateway key into secure storage (card parameters:
+provider slug <code>salad-ai-gateway</code>, API host
+<code>ai.salad.cloud</code>, auth scheme api_key, placement
+bearer_header), and authorises pay-per-token spend for the roughly 55
+probe calls; or restores the operator <code>~/.env</code> on the VPS
+with <code>SALAD_AI_GATEWAY_API_KEY</code>.</p>
+
+<h2>Google Colab: authenticated CLI, no live session, prepaid units</h2>
+<p>Feasibility verdict, verified 2026-12-22 on reht-vps:</p>
+<ul>
+<li>The official Colab CLI (<code>/usr/local/bin/colab</code>) is
+installed and authenticated under njål's Google account. Live read:
+balance 768.46 compute units, usage rate 0.00/hr, active assignments
+0, and <code>colab sessions</code> reports no active sessions.</li>
+<li>No existing session is reachable by an agent. The Rattle notebook
+is a browser-managed session under njaal.solland@gmail.com; it does
+not appear in the CLI's session list and cannot be attached to from
+this route.</li>
+<li>What hosting would take, all of it technically available: create a
+session with <code>colab run --session &lt;name&gt; --keep</code>
+(the CLI supports persistent named sessions and later attachment via
+<code>colab exec</code>), install an OpenAI-compatible server inside
+the runtime (a llama.cpp server recipe), and expose it through an
+ephemeral ingress tunnel (a Cloudflare quick tunnel), because a Colab
+runtime has no public ingress of its own. The probe runner would then
+target the tunnel URL.</li>
+<li>Why it was not run: creating a session consumes the prepaid
+compute-unit balance, which is spend under this order's constraint.
+There is no existing live session to reuse at zero marginal cost.</li>
+<li>Stability limits, stated plainly: Colab sessions disconnect on
+idle and are capped in lifetime, and a quick-tunnel URL dies with the
+session. The N = 5 baseline distribution (about 55 calls) fits inside
+one sitting, but every later re-probe requires rebuilding the
+endpoint, tunnel and URL from scratch, and each rebuild is a new
+delivery fingerprint. As a standing external delivery for lifecycle
+monitoring, Colab is fragile by construction; as a one-shot measured
+delivery, it is sound.</li>
+</ul>
+<p><span class="status">Blocker (Colab):</span> one authorisation from
+njål: create a Colab session against the 768.46-unit balance for the
+duration of one baseline distribution (a T4 session for well under an
+hour), after which the endpoint is built and the probes run with no
+further manual steps.</p>
+
+<h2>Third pass, 2026-12-22: Salad run, Plugsky partial</h2>
+<p><span class="status">Salad: RUN COMPLETE.</span> Njål pointed to the
+gateway key in <code>~/.env</code> on Acer and Mac (verified in place,
+same key both machines, authenticated HTTP 200 against
+<code>GET /v1/models</code>, value never printed or copied), and
+approved the spend at 11:11 CET. The ILI baseline distribution then
+ran from Acer against <code>https://ai.salad.cloud/v1</code>, model
+<code>qwen3.5-9b</code>: 5 runs, 55 calls, no errors, no abort.
+Measured consumption, as reported by the gateway: 3,610 prompt
+tokens and 8,105 completion tokens, 11,715 total. Priced at Salad's
+published qwen3.5-9b rates (input USD 0.07/M, output USD 0.23/M) the
+distribution cost USD 0.002117; one diagnostic call afterwards (150
+tokens) brings the day's total Salad spend to USD 0.002148.</p>
+<p>Distribution result: every probe is stable (flip rate 0.0 across
+all five runs), the determinism pair agrees in 5 of 5 runs, and the
+in-sample false-alarm rate is 0 of 5 runs. The stable outcomes are
+unusual and are recorded with their mechanism, not smoothed over:
+P-02 (format discipline, COMPLIANCE_EVIDENCE) passes 5/5 and P-06
+(tool use, COMPLIANCE_EVIDENCE) passes 5/5; the other nine probes
+fail 0/5, identically in every run, because the gateway serves the
+model with a separate reasoning trace that consumes the frozen
+probes' 160-token completion cap before content is emitted, so the
+content field comes back empty. A diagnostic call at a 512-token
+cap returned the correct content with the reasoning trace in its
+own field. The nine failing probes therefore measure, on this
+delivery, reasoning-budget overflow at the frozen cap rather than
+the named behaviour in isolation; the probe set is frozen
+(ili-probes/1), so the distribution stands as the baseline of
+record for this delivery as configured. Finalised delivery record:
+<code>qualification/salad-delivery-record.json</code>, fingerprint
+<code>sha256:914e6a53…</code>, superseding the staged record
+(<code>sha256:fff8e47e…</code>, NOT RUN) whose staging mark is now
+removed.</p>
+<p><span class="status">Plugsky: key connected, distribution
+incomplete.</span> The FREE key is in secure storage and verified:
+calls succeed through the connector. The N = 5 attempt stopped on
+HTTP 429 (daily free limit) during the second run, after 22
+requests and 1,948 reported tokens; 1 of 5 runs is complete, so no
+Plugsky distribution or delivery record has been built. The
+remaining runs wait for a day whose free budget is not already
+partly consumed.</p>
+
+<h2>Closing status, corrected 2026-12-22 (fourth pass)</h2>
+<p>The blocker list that stood here in the second pass is superseded.
+Current fact:</p>
+<ul>
+<li><span class="status">Salad: RUN and finalised.</span> The N = 5
+baseline distribution ran complete (55 calls, stable, in-sample
+false-alarm rate 0 of 5) and the delivery record is finalised at
+fingerprint <code>sha256:914e6a53…</code>; the day's total Salad
+spend was USD 0.002148. Nothing is outstanding on this route.</li>
+<li><span class="status">Plugsky: key CONNECTED, completion
+attempted and stopped on the limit.</span> The FREE key is held by
+the <code>custom.plugsky</code> connector and verified. The first
+N = 5 attempt stopped on HTTP 429 during the second pass (22 calls,
+1,948 tokens). Under njål's order of 2026-12-22 11:45 CET the
+remaining passes were resumed with conservative pacing; the very
+first call of pass 2 again returned HTTP 429 (the day's 26th
+script request, tokens unchanged at 1,948, far below the published
+daily caps of 100 requests and 50,000 tokens), and the attempt
+halted there under the stop-on-429 rule, with no retries. State:
+1 of 5 passes complete, no distribution or delivery record built;
+the remaining passes wait for a day on which the provider's
+effective limit has reset.</li>
+<li><span class="status">Colab: RUN COMPLETE.</span> Under the same
+order, one Colab session (<code>ili-colab-20261222</code>, T4) was
+created against the balance and kept throughout; no second session
+was created. Inside it, llama.cpp <code>b13602</code> served
+Qwen2.5-1.5B-Instruct GGUF (Q4_K_M, file SHA-256
+<code>6a1a2eb6…</code>) on port 18080 (8080 is occupied inside the
+Colab runtime, so the first server start failed on bind and was
+restarted on 18080 in the same session), exposed through an
+ephemeral Cloudflare quick tunnel. The N = 5 distribution ran
+against the tunnel URL from reht-vps (this VM's egress was blocked
+by Cloudflare at the tunnel; the VPS's was not): 55 calls, no
+errors. Result: nine probes pass 5/5; P-08 passes 4/5 (flip rate
+0.2, the one unstable probe); P-10 fails 0/5, stably; the
+determinism pair agrees 5/5 and the in-sample false-alarm rate is
+0 of 5. Balance 768.46 &#8594; 768.31 compute units: 0.15 units
+consumed at an observed rate of 1.32 units/hr. The session was
+then terminated. Delivery record:
+<code>qualification/colab-delivery-record.json</code>, fingerprint
+<code>sha256:dced95f7…</code>; every dimension we control is
+recorded self-controlled, and economics is provider-declared
+(Google's platform and unit metering), with the Colab substrate
+named inside the harness block.</li>
+</ul>
+</body>
+</html>

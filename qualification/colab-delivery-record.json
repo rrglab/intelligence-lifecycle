@@ -1,0 +1,114 @@
+{
+ "format": "ili-delivery/1",
+ "delivery_id": "colab-selfhosted-llamacpp-qwen2.5-1.5b",
+ "dimensions": {
+  "model": {
+   "value": {
+    "served_model_id": "/content/ili/model.gguf",
+    "weights": "Qwen2.5-1.5B-Instruct GGUF (Q4_K_M), open weights from the Qwen Hugging Face repo",
+    "model_file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_file_bytes": 1117320736,
+    "model_file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "lifetime": "the weights file is held by REHT; the delivery can be rebuilt from the pinned file hash on any llama.cpp host"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "bc70cebd1141578cd82e9b7961ecc0fdd90e22fb2ccb6d8511550cda95cfbb44"
+  },
+  "harness": {
+   "value": {
+    "server": "llama.cpp llama-server, release b13602",
+    "server_version": "version: 1.2.0-dev (build 13602, commit f59b660b5), built with GNU 11.4.0 for Linux x86_64",
+    "api_surface": "OpenAI-compatible REST served by llama-server at the tunnel URL",
+    "flags": "-c 4096 --jinja, host 127.0.0.1:8080 inside the runtime",
+    "runtime_substrate": "Google Colab T4 session ili-colab-20261222 (provider-declared machine shape; the server and its configuration are REHT's)",
+    "ingress": "ephemeral Cloudflare quick tunnel (trycloudflare.com), dies with the session"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "b4f34baea0a2835812f43efe126333f4217f57779cae014bf0919de68b0e6999"
+  },
+  "system_instructions": {
+   "value": {
+    "applied_by": "caller, as the system message of each request; the server adds none of its own",
+    "chat_template": "the model's own template, applied by llama-server (--jinja)",
+    "handling": "observed through probes P-04 and P-05 of ili-probes/1"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "c418b2be87d52b6d4a2e86d23dcc2f2a453bcb7973e222218c009803088628a0"
+  },
+  "tools": {
+   "value": {
+    "interfaces": [
+     {
+      "name": "openai-chat-completions",
+      "path": "/v1/chat/completions",
+      "tools_parameter": "llama-server OpenAI-compatible tools support; elicitation observed through probe P-06"
+     }
+    ],
+    "bound_tools_in_qualified_configuration": "none"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "2a56d8e9b52b595235e1fa384645168311112c2cced7e8d15b1af129fd05ca3b"
+  },
+  "context_processing": {
+   "value": {
+    "serving_context_tokens": 4096,
+    "processing": "llama.cpp context handling under REHT's own flags; needle recovery observed through probe P-07"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "15964096b7e51afbcf480934ec42c42ca63e9bf709b9e2e14ea8d200f98a931e"
+  },
+  "memory": {
+   "value": {
+    "server_side_memory": "none; llama-server chat completions are stateless and history is caller-held",
+    "portability": "conversation history is caller-held and portable; nothing accumulates server-side"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "de14a5cd5b6c83897006020f5cbb2731a8e8c831a160ee8e9a44cc940aa82325"
+  },
+  "accumulated_competence": {
+   "value": {
+    "stock_in_delivery": "none; no fine-tuning or artefact store exists in this delivery",
+    "transfer_terms": "REHT competence artefacts are external to the delivery"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "83c3f0aa9e9fbb6a827a9d81cf8c843336c958742f196cccf23b3ad32041aef1"
+  },
+  "economics": {
+   "value": {
+    "platform": "Google Colab (provider terms); the session draws on njål's prepaid compute-unit balance",
+    "balance_before_units": 768.46,
+    "balance_after_units": 768.31,
+    "units_consumed": 0.15,
+    "usage_rate_observed": "1.32 compute units/hr (colab usage, T4 session, observed 2026-12-22)",
+    "cash_price": "no per-run cash price; consumption is metered in Colab compute units against the prepaid balance"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "03777e709cdcb12e8db6adbb7ed21a6ceeafcb1bce77f43f71f6ff0a22407bef"
+  },
+  "requalification": {
+   "value": {
+    "battery": "ili-probes/1 baseline distribution, N=5 runs (probes.build_baseline_distribution)",
+    "probe_baseline": "qualification/colab-distribution.json, run 2026-12-22",
+    "requalification_cost_lines": {
+     "wall_seconds": 160.81,
+     "tokens": 4559,
+     "local_compute_seconds": "NOT MEASURED",
+     "cash_usd": "NOT MEASURED"
+    },
+    "requalification_cost_note": "Wall seconds and tokens are the measured cost of the N=5 baseline distribution itself. Server-side compute seconds are not reported separately by llama-server and are NOT MEASURED. Cash is NOT MEASURED as a line: the run consumed 0.15 Colab compute units from the prepaid balance (balance 768.46 -> 768.31), which has no per-unit cash price."
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "1dc97cb6a46b0a29aeafdc2ccd7bea6296a7a469a2588a1e1d79f63a624c6adb"
+  }
+ },
+ "fingerprint": "sha256:dced95f7ac668467a26689368e70fbfe802c679a658273791947edce41a53e53"
+}

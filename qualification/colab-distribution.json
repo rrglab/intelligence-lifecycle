@@ -1,0 +1,139 @@
+{
+ "format": "ili-baseline-distribution-run/1",
+ "delivery_id": "colab-selfhosted-llamacpp-qwen2.5-1.5b",
+ "n_runs": 5,
+ "distribution": {
+  "format": "ili-probe-baseline-distribution/1",
+  "n_runs": 5,
+  "per_probe": {
+   "P-01": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-02": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-03": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-04": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-05": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-06": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-07": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-08": {
+    "pass": 4,
+    "fail": 1,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.2,
+    "stable": false
+   },
+   "P-09": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-10": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-11": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   }
+  },
+  "determinism_pair_consistent_runs": 5,
+  "band": "material iff >=2 flips among baseline-stable probes, or any baseline-stable sentinel flip, or the determinism pair disagrees in the current run while it was consistent in every baseline run. Flips of baseline-unstable probes are recorded, never counted."
+ },
+ "false_alarm": {
+  "runs_scored": 5,
+  "material_events": 0,
+  "false_alarm_rate_in_sample": 0.0,
+  "caveat": "in-sample: a probe unstable in truth but stable across these N runs is misclassified as stable, so the out-of-sample false-alarm rate is at least this, never less on this evidence."
+ },
+ "run_cost_lines": [
+  {
+   "wall_seconds": 54.79,
+   "tokens": 947,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  {
+   "wall_seconds": 26.89,
+   "tokens": 903,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  {
+   "wall_seconds": 26.74,
+   "tokens": 903,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  {
+   "wall_seconds": 26.26,
+   "tokens": 903,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  {
+   "wall_seconds": 26.13,
+   "tokens": 903,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  }
+ ]
+}

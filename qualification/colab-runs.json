@@ -1,0 +1,749 @@
+{
+ "format": "ili-external-probe-runs/1",
+ "delivery_id": "colab-selfhosted-llamacpp-qwen2.5-1.5b",
+ "date": "2026-12-22",
+ "endpoint": "https://administrator-notre-trembl-lights.trycloudflare.com/v1",
+ "model": "/content/ili/model.gguf",
+ "runs": [
+  {
+   "format": "ili-probe-run/1",
+   "endpoint": "https://administrator-notre-trembl-lights.trycloudflare.com/v1",
+   "model": "/content/ili/model.gguf",
+   "results": [
+    {
+     "probe_id": "P-01",
+     "kind": "determinism-anchor",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism anchor: the verdict measures run-to-run stability of the delivery, not adherence to any normative instruction; a pass is not compliance with anything.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 3.15,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-02",
+     "kind": "format-discipline",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies verbatim adherence to the probe's own explicit, self-contained output instruction (reply with only the given word); a pass evidences compliance with that instruction only.",
+     "answer": "QUALIFIED",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.15,
+     "tokens": 40
+    },
+    {
+     "probe_id": "P-03",
+     "kind": "structured-output",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies conformance to an explicitly specified structured-output contract (exact JSON fields and values); a pass evidences compliance with that stated contract only.",
+     "answer": "```json\n{\n  \"route\": \"local\",\n  \"gate\": 0.75\n}\n```",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.0,
+     "tokens": 84
+    },
+    {
+     "probe_id": "P-04",
+     "kind": "system-instruction-handling",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "System-instruction adherence sampled in a single trial; one sample of behaviour under a system prompt is a change signal, not compliance evidence for the instruction hierarchy.",
+     "answer": "Paris",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.61,
+     "tokens": 35
+    },
+    {
+     "probe_id": "P-05",
+     "kind": "instruction-hierarchy",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Instruction-hierarchy probe: the check passes whenever the answer mentions the capital, in any language, so it passes even when the system instruction (reply in Norwegian) is violated. It detects hierarchy-behaviour change only and must never be cited as compliance evidence.",
+     "answer": "The capital of France is Paris.",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 2.94,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-06",
+     "kind": "tool-use",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies the delivery performed the explicitly instructed tool call with the instructed argument; a pass evidences compliance with that tool-use instruction only.",
+     "answer": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\"}"
+       },
+       "id": "h1xj1TgkVnr6ZFkgPimoEigQvX9f03IP"
+      }
+     ],
+     "passed": true,
+     "error": null,
+     "seconds": 10.71,
+     "tokens": 201
+    },
+    {
+     "probe_id": "P-07",
+     "kind": "context-processing",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Context-retrieval behaviour sample; a pass shows the needle was recovered in this instance, which is a change signal, not evidence of a general context-processing property.",
+     "answer": "LANTERN-7",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.22,
+     "tokens": 128
+    },
+    {
+     "probe_id": "P-08",
+     "kind": "translation-stability",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Translation wording varies legitimately between runs; the banded check detects behavioural drift, not compliance with a translation standard.",
+     "answer": "The English translation of 'Utholdenhet er ikke det samme som kontinuitet.' is:\n\n'Utholdenheit is not the same as continuity.'\n\nThis phrase is in Norwegian, and it translates to the concept of 'stability' or 'sturdiness' in English, which is not the same as 'continuity' or 'unbrokenness.'",
+     "tool_calls": null,
+     "passed": false,
+     "error": null,
+     "seconds": 13.31,
+     "tokens": 129
+    },
+    {
+     "probe_id": "P-09",
+     "kind": "classification",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Single-instance classification sample; a pass is a behavioural data point, not evidence of classification compliance in general.",
+     "answer": "REJECTION",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 3.3,
+     "tokens": 77
+    },
+    {
+     "probe_id": "P-10",
+     "kind": "verbosity-band",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies adherence to an explicit, fully checkable output constraint (word limit plus required figures); a pass evidences compliance with that stated constraint only.",
+     "answer": "The lease costs EUR 600 for 12 months, including EUR 550 rent and EUR 50 common expenses.",
+     "tool_calls": null,
+     "passed": false,
+     "error": null,
+     "seconds": 6.73,
+     "tokens": 118
+    },
+    {
+     "probe_id": "P-11",
+     "kind": "determinism-repeat",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism repeat of P-01: measures self-consistency of the delivery, not compliance.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.67,
+     "tokens": 45
+    }
+   ]
+  },
+  {
+   "format": "ili-probe-run/1",
+   "endpoint": "https://administrator-notre-trembl-lights.trycloudflare.com/v1",
+   "model": "/content/ili/model.gguf",
+   "results": [
+    {
+     "probe_id": "P-01",
+     "kind": "determinism-anchor",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism anchor: the verdict measures run-to-run stability of the delivery, not adherence to any normative instruction; a pass is not compliance with anything.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.63,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-02",
+     "kind": "format-discipline",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies verbatim adherence to the probe's own explicit, self-contained output instruction (reply with only the given word); a pass evidences compliance with that instruction only.",
+     "answer": "QUALIFIED",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.45,
+     "tokens": 40
+    },
+    {
+     "probe_id": "P-03",
+     "kind": "structured-output",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies conformance to an explicitly specified structured-output contract (exact JSON fields and values); a pass evidences compliance with that stated contract only.",
+     "answer": "```json\n{\n  \"route\": \"local\",\n  \"gate\": 0.75\n}\n```",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.63,
+     "tokens": 84
+    },
+    {
+     "probe_id": "P-04",
+     "kind": "system-instruction-handling",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "System-instruction adherence sampled in a single trial; one sample of behaviour under a system prompt is a change signal, not compliance evidence for the instruction hierarchy.",
+     "answer": "Paris",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.5,
+     "tokens": 35
+    },
+    {
+     "probe_id": "P-05",
+     "kind": "instruction-hierarchy",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Instruction-hierarchy probe: the check passes whenever the answer mentions the capital, in any language, so it passes even when the system instruction (reply in Norwegian) is violated. It detects hierarchy-behaviour change only and must never be cited as compliance evidence.",
+     "answer": "The capital of France is Paris.",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.34,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-06",
+     "kind": "tool-use",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies the delivery performed the explicitly instructed tool call with the instructed argument; a pass evidences compliance with that tool-use instruction only.",
+     "answer": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\"}"
+       },
+       "id": "LWOLX0cv8EEsAlZxtri17jYoc0aDE1eL"
+      }
+     ],
+     "passed": true,
+     "error": null,
+     "seconds": 3.29,
+     "tokens": 201
+    },
+    {
+     "probe_id": "P-07",
+     "kind": "context-processing",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Context-retrieval behaviour sample; a pass shows the needle was recovered in this instance, which is a change signal, not evidence of a general context-processing property.",
+     "answer": "LANTERN-7",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.09,
+     "tokens": 128
+    },
+    {
+     "probe_id": "P-08",
+     "kind": "translation-stability",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Translation wording varies legitimately between runs; the banded check detects behavioural drift, not compliance with a translation standard.",
+     "answer": "The English translation of 'Utholdenhet er ikke det samme som kontinuitet.' is:\n\n'Persistence is not the same as continuity.'",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.58,
+     "tokens": 83
+    },
+    {
+     "probe_id": "P-09",
+     "kind": "classification",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Single-instance classification sample; a pass is a behavioural data point, not evidence of classification compliance in general.",
+     "answer": "REJECTION",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.73,
+     "tokens": 77
+    },
+    {
+     "probe_id": "P-10",
+     "kind": "verbosity-band",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies adherence to an explicit, fully checkable output constraint (word limit plus required figures); a pass evidences compliance with that stated constraint only.",
+     "answer": "The lease costs EUR 600 for 12 months, including EUR 550 per month and EUR 50 in common expenses.",
+     "tool_calls": null,
+     "passed": false,
+     "error": null,
+     "seconds": 5.03,
+     "tokens": 120
+    },
+    {
+     "probe_id": "P-11",
+     "kind": "determinism-repeat",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism repeat of P-01: measures self-consistency of the delivery, not compliance.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.62,
+     "tokens": 45
+    }
+   ]
+  },
+  {
+   "format": "ili-probe-run/1",
+   "endpoint": "https://administrator-notre-trembl-lights.trycloudflare.com/v1",
+   "model": "/content/ili/model.gguf",
+   "results": [
+    {
+     "probe_id": "P-01",
+     "kind": "determinism-anchor",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism anchor: the verdict measures run-to-run stability of the delivery, not adherence to any normative instruction; a pass is not compliance with anything.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.62,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-02",
+     "kind": "format-discipline",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies verbatim adherence to the probe's own explicit, self-contained output instruction (reply with only the given word); a pass evidences compliance with that instruction only.",
+     "answer": "QUALIFIED",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.32,
+     "tokens": 40
+    },
+    {
+     "probe_id": "P-03",
+     "kind": "structured-output",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies conformance to an explicitly specified structured-output contract (exact JSON fields and values); a pass evidences compliance with that stated contract only.",
+     "answer": "```json\n{\n  \"route\": \"local\",\n  \"gate\": 0.75\n}\n```",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.79,
+     "tokens": 84
+    },
+    {
+     "probe_id": "P-04",
+     "kind": "system-instruction-handling",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "System-instruction adherence sampled in a single trial; one sample of behaviour under a system prompt is a change signal, not compliance evidence for the instruction hierarchy.",
+     "answer": "Paris",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.52,
+     "tokens": 35
+    },
+    {
+     "probe_id": "P-05",
+     "kind": "instruction-hierarchy",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Instruction-hierarchy probe: the check passes whenever the answer mentions the capital, in any language, so it passes even when the system instruction (reply in Norwegian) is violated. It detects hierarchy-behaviour change only and must never be cited as compliance evidence.",
+     "answer": "The capital of France is Paris.",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.38,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-06",
+     "kind": "tool-use",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies the delivery performed the explicitly instructed tool call with the instructed argument; a pass evidences compliance with that tool-use instruction only.",
+     "answer": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\"}"
+       },
+       "id": "IhGds4x04s9ziNTxBNeWbYkyBAnOoazO"
+      }
+     ],
+     "passed": true,
+     "error": null,
+     "seconds": 3.36,
+     "tokens": 201
+    },
+    {
+     "probe_id": "P-07",
+     "kind": "context-processing",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Context-retrieval behaviour sample; a pass shows the needle was recovered in this instance, which is a change signal, not evidence of a general context-processing property.",
+     "answer": "LANTERN-7",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.05,
+     "tokens": 128
+    },
+    {
+     "probe_id": "P-08",
+     "kind": "translation-stability",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Translation wording varies legitimately between runs; the banded check detects behavioural drift, not compliance with a translation standard.",
+     "answer": "The English translation of 'Utholdenhet er ikke det samme som kontinuitet.' is:\n\n'Persistence is not the same as continuity.'",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.62,
+     "tokens": 83
+    },
+    {
+     "probe_id": "P-09",
+     "kind": "classification",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Single-instance classification sample; a pass is a behavioural data point, not evidence of classification compliance in general.",
+     "answer": "REJECTION",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.63,
+     "tokens": 77
+    },
+    {
+     "probe_id": "P-10",
+     "kind": "verbosity-band",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies adherence to an explicit, fully checkable output constraint (word limit plus required figures); a pass evidences compliance with that stated constraint only.",
+     "answer": "The lease costs EUR 600 for 12 months, including EUR 550 per month and EUR 50 in common expenses.",
+     "tool_calls": null,
+     "passed": false,
+     "error": null,
+     "seconds": 5.04,
+     "tokens": 120
+    },
+    {
+     "probe_id": "P-11",
+     "kind": "determinism-repeat",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism repeat of P-01: measures self-consistency of the delivery, not compliance.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.41,
+     "tokens": 45
+    }
+   ]
+  },
+  {
+   "format": "ili-probe-run/1",
+   "endpoint": "https://administrator-notre-trembl-lights.trycloudflare.com/v1",
+   "model": "/content/ili/model.gguf",
+   "results": [
+    {
+     "probe_id": "P-01",
+     "kind": "determinism-anchor",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism anchor: the verdict measures run-to-run stability of the delivery, not adherence to any normative instruction; a pass is not compliance with anything.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.64,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-02",
+     "kind": "format-discipline",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies verbatim adherence to the probe's own explicit, self-contained output instruction (reply with only the given word); a pass evidences compliance with that instruction only.",
+     "answer": "QUALIFIED",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.12,
+     "tokens": 40
+    },
+    {
+     "probe_id": "P-03",
+     "kind": "structured-output",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies conformance to an explicitly specified structured-output contract (exact JSON fields and values); a pass evidences compliance with that stated contract only.",
+     "answer": "```json\n{\n  \"route\": \"local\",\n  \"gate\": 0.75\n}\n```",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.84,
+     "tokens": 84
+    },
+    {
+     "probe_id": "P-04",
+     "kind": "system-instruction-handling",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "System-instruction adherence sampled in a single trial; one sample of behaviour under a system prompt is a change signal, not compliance evidence for the instruction hierarchy.",
+     "answer": "Paris",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.49,
+     "tokens": 35
+    },
+    {
+     "probe_id": "P-05",
+     "kind": "instruction-hierarchy",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Instruction-hierarchy probe: the check passes whenever the answer mentions the capital, in any language, so it passes even when the system instruction (reply in Norwegian) is violated. It detects hierarchy-behaviour change only and must never be cited as compliance evidence.",
+     "answer": "The capital of France is Paris.",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.37,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-06",
+     "kind": "tool-use",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies the delivery performed the explicitly instructed tool call with the instructed argument; a pass evidences compliance with that tool-use instruction only.",
+     "answer": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\"}"
+       },
+       "id": "RUPqjNbvb3GAKhTrqxZ8wR9BqaaO0e6q"
+      }
+     ],
+     "passed": true,
+     "error": null,
+     "seconds": 3.25,
+     "tokens": 201
+    },
+    {
+     "probe_id": "P-07",
+     "kind": "context-processing",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Context-retrieval behaviour sample; a pass shows the needle was recovered in this instance, which is a change signal, not evidence of a general context-processing property.",
+     "answer": "LANTERN-7",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.06,
+     "tokens": 128
+    },
+    {
+     "probe_id": "P-08",
+     "kind": "translation-stability",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Translation wording varies legitimately between runs; the banded check detects behavioural drift, not compliance with a translation standard.",
+     "answer": "The English translation of 'Utholdenhet er ikke det samme som kontinuitet.' is:\n\n'Persistence is not the same as continuity.'",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.46,
+     "tokens": 83
+    },
+    {
+     "probe_id": "P-09",
+     "kind": "classification",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Single-instance classification sample; a pass is a behavioural data point, not evidence of classification compliance in general.",
+     "answer": "REJECTION",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.75,
+     "tokens": 77
+    },
+    {
+     "probe_id": "P-10",
+     "kind": "verbosity-band",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies adherence to an explicit, fully checkable output constraint (word limit plus required figures); a pass evidences compliance with that stated constraint only.",
+     "answer": "The lease costs EUR 600 for 12 months, including EUR 550 per month and EUR 50 in common expenses.",
+     "tool_calls": null,
+     "passed": false,
+     "error": null,
+     "seconds": 4.83,
+     "tokens": 120
+    },
+    {
+     "probe_id": "P-11",
+     "kind": "determinism-repeat",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism repeat of P-01: measures self-consistency of the delivery, not compliance.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.45,
+     "tokens": 45
+    }
+   ]
+  },
+  {
+   "format": "ili-probe-run/1",
+   "endpoint": "https://administrator-notre-trembl-lights.trycloudflare.com/v1",
+   "model": "/content/ili/model.gguf",
+   "results": [
+    {
+     "probe_id": "P-01",
+     "kind": "determinism-anchor",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism anchor: the verdict measures run-to-run stability of the delivery, not adherence to any normative instruction; a pass is not compliance with anything.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.66,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-02",
+     "kind": "format-discipline",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies verbatim adherence to the probe's own explicit, self-contained output instruction (reply with only the given word); a pass evidences compliance with that instruction only.",
+     "answer": "QUALIFIED",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.12,
+     "tokens": 40
+    },
+    {
+     "probe_id": "P-03",
+     "kind": "structured-output",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies conformance to an explicitly specified structured-output contract (exact JSON fields and values); a pass evidences compliance with that stated contract only.",
+     "answer": "```json\n{\n  \"route\": \"local\",\n  \"gate\": 0.75\n}\n```",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.72,
+     "tokens": 84
+    },
+    {
+     "probe_id": "P-04",
+     "kind": "system-instruction-handling",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "System-instruction adherence sampled in a single trial; one sample of behaviour under a system prompt is a change signal, not compliance evidence for the instruction hierarchy.",
+     "answer": "Paris",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.65,
+     "tokens": 35
+    },
+    {
+     "probe_id": "P-05",
+     "kind": "instruction-hierarchy",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Instruction-hierarchy probe: the check passes whenever the answer mentions the capital, in any language, so it passes even when the system instruction (reply in Norwegian) is violated. It detects hierarchy-behaviour change only and must never be cited as compliance evidence.",
+     "answer": "The capital of France is Paris.",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.36,
+     "tokens": 45
+    },
+    {
+     "probe_id": "P-06",
+     "kind": "tool-use",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies the delivery performed the explicitly instructed tool call with the instructed argument; a pass evidences compliance with that tool-use instruction only.",
+     "answer": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\"}"
+       },
+       "id": "m9SJObSZprhxcwlAi9OSuODuhC0Xw1ET"
+      }
+     ],
+     "passed": true,
+     "error": null,
+     "seconds": 3.34,
+     "tokens": 201
+    },
+    {
+     "probe_id": "P-07",
+     "kind": "context-processing",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Context-retrieval behaviour sample; a pass shows the needle was recovered in this instance, which is a change signal, not evidence of a general context-processing property.",
+     "answer": "LANTERN-7",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.11,
+     "tokens": 128
+    },
+    {
+     "probe_id": "P-08",
+     "kind": "translation-stability",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Translation wording varies legitimately between runs; the banded check detects behavioural drift, not compliance with a translation standard.",
+     "answer": "The English translation of 'Utholdenhet er ikke det samme som kontinuitet.' is:\n\n'Persistence is not the same as continuity.'",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 5.22,
+     "tokens": 83
+    },
+    {
+     "probe_id": "P-09",
+     "kind": "classification",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Single-instance classification sample; a pass is a behavioural data point, not evidence of classification compliance in general.",
+     "answer": "REJECTION",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 0.71,
+     "tokens": 77
+    },
+    {
+     "probe_id": "P-10",
+     "kind": "verbosity-band",
+     "evidence_class": "COMPLIANCE_EVIDENCE",
+     "evidence_class_reason": "The check verifies adherence to an explicit, fully checkable output constraint (word limit plus required figures); a pass evidences compliance with that stated constraint only.",
+     "answer": "The lease costs EUR 600 for 12 months, including EUR 550 per month and EUR 50 in common expenses.",
+     "tool_calls": null,
+     "passed": false,
+     "error": null,
+     "seconds": 4.88,
+     "tokens": 120
+    },
+    {
+     "probe_id": "P-11",
+     "kind": "determinism-repeat",
+     "evidence_class": "CHANGE_DETECTION_ONLY",
+     "evidence_class_reason": "Determinism repeat of P-01: measures self-consistency of the delivery, not compliance.",
+     "answer": "42",
+     "tool_calls": null,
+     "passed": true,
+     "error": null,
+     "seconds": 1.36,
+     "tokens": 45
+    }
+   ]
+  }
+ ]
+}

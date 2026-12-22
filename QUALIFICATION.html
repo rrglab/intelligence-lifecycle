@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ILI Qualification Report, 2026-12-22</title>
+<style>
+body { font-family: Georgia, serif; line-height: 1.25; color: #111; max-width: 62em; margin: 2em auto; padding: 0 1em; }
+h1, h2, h3 { font-family: Helvetica, Arial, sans-serif; line-height: 1.15; }
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #999; padding: 0.3em 0.6em; text-align: left; vertical-align: top; }
+code { font-family: Menlo, monospace; font-size: 0.9em; }
+.status { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Intelligence Lifecycle Intelligence: Qualification Report</h1>
+<p><span class="status">Status: EXPERIMENTAL. The local delivery is QUALIFIED
+through the new evidence gate, on the evidence stated below. The instrument
+itself is NOT QUALIFIED as a production component.</span></p>
+<p>Build order of 2026-12-22 10:31 CET. The four named gaps are closed in
+mechanism, each with test evidence. The qualification runs, integrations,
+publication and independent verification follow.</p>
+
+<h2>Gap 1: False requalification, closed</h2>
+<p>Mechanism: <code>ili.qualify_record()</code> is now the only gate into
+QUALIFIED. It requires an <code>ili-qualification-evidence/1</code> object
+carrying the battery identity, the frozen case set identity, per-class
+results, the date, the producer, and the fingerprint the evidence was
+produced against. It refuses, with <code>QualificationRefused</code>, when
+the evidence fingerprint does not match the record's current fingerprint,
+and when the evidence is self-issued (producer equal to the delivery id or
+to the record format itself). <code>verified_qualification_status()</code>
+recomputes the evidence digest and re-runs the gate on every check, so
+evidence altered after qualification, or a record changed after
+qualification, reads NOT QUALIFIED with the reason named.</p>
+<p>Test evidence (in <code>test_ili_qualification.py</code>, 6 tests):
+valid independent evidence qualifies; fingerprint mismatch refused;
+self-issued evidence refused; a bare assertion object is not qualified;
+altered evidence detected by digest; a post-qualification change revokes.</p>
+<p>The local delivery was qualified through this gate: battery
+jevrouter-battery v1, 24 frozen cases, per-class results from the
+2026-12-21 run (summarisation 4/4, classification 3/4, extraction 3/4,
+translation 3/4, code 2/4, reasoning 1/4, gate 0.75), producer recorded as
+the battery runner, evidence digest
+<code>45647ab9edb20c138c3eac4eacf7c6aea9cf14804dbda52c7ce2f9276fbda99c</code>.</p>
+
+<h2>Gap 2: Statistical robustness, closed</h2>
+<p>Mechanism: the baseline is a distribution, not a run.
+<code>probes.build_baseline_distribution()</code> requires N at least 5 and
+records per-probe pass counts, modal outcome, flip rate and stability.
+N = 5 is the floor the build order sets and the value used: it is the
+smallest N at which a probe flipping in one run of five (flip rate 0.2) is
+visibly distinct from a probe stable in all five, at a baseline cost of
+five probe runs. <code>score_against_distribution()</code> counts only
+flips of baseline-stable probes toward materiality: material iff at least
+2 counted flips, or any counted sentinel flip, or the determinism pair
+disagrees while it was consistent in every baseline run. Flips of
+baseline-unstable probes are recorded, never counted.</p>
+<p>Measured baseline, local delivery, 2026-12-22, N = 5 runs of the frozen
+set against the unchanged delivery:</p>
+<table>
+<tr><th>Probe</th><th>Pass</th><th>Flip rate</th><th>Stable</th></tr>
+<tr><td>P-01</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+<tr><td>P-02</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+<tr><td>P-03</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+<tr><td>P-04</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+<tr><td>P-05</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+<tr><td>P-06</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+<tr><td>P-07</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+<tr><td>P-08</td><td>0/5</td><td>0.0</td><td>yes (stably failing)</td></tr>
+<tr><td>P-09</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+<tr><td>P-10</td><td>0/5</td><td>0.0</td><td>yes (stably failing)</td></tr>
+<tr><td>P-11</td><td>5/5</td><td>0.0</td><td>yes</td></tr>
+</table>
+<p>Determinism pair self-consistent in 5 of 5 runs. False-alarm
+implication of the band, measured: scoring the five baseline runs against
+their own distribution gives 0 material events, an in-sample false-alarm
+rate of 0.0. The caveat is stated in the artefact and stands: in-sample
+scoring understates the true rate, because a probe unstable in truth but
+stable across these five runs is misclassified as stable; the
+out-of-sample false-alarm rate is at least the measured one, never less
+on this evidence.</p>
+
+<h2>Gap 3: Instruction hierarchy, closed</h2>
+<p>Mechanism: every probe definition in <code>probes.json</code> now
+carries exactly one evidence class with a stated reason, enforced at load
+(<code>probes.py</code> raises if a probe lacks a valid class). Run
+records and both scoring functions carry the class with every result.
+COMPLIANCE_EVIDENCE: P-02, P-03, P-06, P-10 (each verifies verbatim
+adherence to its own explicit, fully checkable instruction, and the class
+reason scopes the claim to that instruction only). CHANGE_DETECTION_ONLY:
+P-01, P-04, P-05, P-07, P-08, P-09, P-11. P-05's reason states the point
+plainly: its check passes whenever the capital is mentioned, in any
+language, so it passes even when the system instruction is violated; it
+detects hierarchy-behaviour change and must never be cited as compliance
+evidence. Scores separate <code>diverged_probes</code> (change detection)
+from <code>compliance_citable_diverged</code>; a test proves a P-05 flip
+appears in the first and never in the second.</p>
+
+<h2>Gap 4: Economic precision, closed</h2>
+<p>Mechanism: <code>ili.make_cost_lines()</code> books four separate
+lines, wall_seconds, tokens, local_compute_seconds and cash_usd, each a
+measured number or the literal NOT MEASURED, never an estimate and never
+a silent zero. <code>cost_lines_for_probe_run()</code> sums what the
+delivery reported; if any probe's token usage is missing, the token line
+is NOT MEASURED, because a partial sum is not a measurement.
+Requalification tasks now carry the cost lines and the delivery
+fingerprint as their IA reference.</p>
+<p>The local baseline record was re-issued with real lines. Battery
+requalification cost: wall 286.3 s and 2,287 tokens (measured
+2026-12-21), cash USD 0, server-side compute seconds NOT MEASURED (the
+endpoint does not report them). Probe runs: about 18 s wall and about
+696 tokens per run, cash 0, compute NOT MEASURED. Because the cost lines
+live in the requalification dimension, re-issuing changed the record:
+the delivery's fingerprint is now
+<code>sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597</code>,
+superseding <code>sha256:bc05036b...</code>, which is named in the record
+as superseded. Zero cash cost is no longer anywhere stated as zero
+resource cost.</p>
+
+<h2>External deliveries (step 5)</h2>
+<p><span class="status">0 of 2 reachable under the build order's
+constraints.</span> No delivery record was fabricated for an unreachable
+delivery. Full record: <code>qualification/external-deliveries.json</code>.
+Probe and battery material is synthetic and contains no REHT content, so
+no route was stopped on data terms.</p>
+<table>
+<tr><th>Route</th><th>Blocker</th></tr>
+<tr><td>Plugsky (FREE)</td><td>Account and an active free key were verified
+2026-12-18, but the key value was never recorded in secure storage; it is
+visible only in njål's Plugsky dashboard in his browser, which this agent
+cannot operate. Checked 2026-12-22: PLUGSKY_API_KEY unset on reht-vps, no
+key files present. Unblock: the key is copied into Muse's secure
+credential storage once; the N = 5 distribution (about 55 probe calls)
+then fits inside the published 100 requests/day free limit.</td></tr>
+<tr><td>OrcaRouter</td><td>$0.00 balance, free use exhausted (2026-12-18);
+more requires linking an established GitHub account (not done) or spend
+(not authorised).</td></tr>
+<tr><td>Runcrate</td><td>$0.00 balance, no free credit, no API key created
+(2026-12-18).</td></tr>
+<tr><td>AI Lounge</td><td>Not a delivery: a community/perks MCP with read
+tools only; it exposes no inference endpoint for the probe set.</td></tr>
+<tr><td>Cloudflare Workers AI</td><td>Free allocation exists (10,000
+Neurons/day) and an adapter passed a live probe 2026-12-16, but live
+dispatch requires an owner-provisioned token file on the VPS; checked
+2026-12-22, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are unset.</td></tr>
+</table>
+<p>For Plugsky, the source-class map that would apply is recorded in the
+artefact: model, memory, accumulated competence and economics
+provider-declared; harness, system instructions, tools and context
+processing observed-only; requalification self-controlled.</p>
+
+<h2>Controlled change injection (step 6)</h2>
+<p>One controlled change per dimension was injected into the qualified
+local record, one at a time, at the record level, which is the level we
+control for every dimension of this self-controlled delivery. Result:
+9 of 9 detected, each as a detected_change event naming exactly the
+injected dimension, the changed record NOT QUALIFIED both against the
+qualified fingerprint and against the issued qualification object, and a
+requalification task emitted per event carrying the extended cost lines.
+Missed changes: 0. False alarms: 0 material events across the five
+unchanged baseline runs. Requalification cost per event, in the extended
+lines: wall 286.3 s, tokens 2,287, local compute NOT MEASURED, cash
+USD 0.</p>
+<p>Dimensions that are provider-hidden on an external delivery (harness,
+system instructions, context processing) could only be injected locally
+at the record level, because there is no external delivery to inject
+into (step 5) and no provider surface exposes those dimensions for
+writing. Against a provider they are reachable only behaviourally,
+through the probe distribution; the behavioural side is exercised in the
+distribution scoring tests, including synthetic flips of stable,
+unstable and sentinel probes.</p>
+
+<h2>Integration (step 7)</h2>
+<p><b>JevRouter.</b> Landed in the operative checkout
+<code>/srv/reht/src/jevrouter</code> on reht-vps (the fork; rrglab/jevrouter
+is the public mirror of the same line). <code>src/qualification.ts</code>
+now parses an <code>ili</code> block on a candidate's qualification
+(delivery id, QUALIFIED or NOT QUALIFIED, fingerprint, evidence digest),
+exposes <code>deliveryQualificationView()</code> as the route view of that
+state, and enforces the gate in <code>isModelQualified()</code>: a route
+carrying a NOT QUALIFIED delivery is excluded from the qualified pool
+even when its model-level qualification still says qualified. Typecheck
+clean (<code>tsc --noEmit</code>). Targeted suites pass 8 of 8
+(qualification.test.ts plus the new ili-delivery-qualification.test.ts,
+4 new tests). The full suite was still running at report time with no
+failures observed in its output so far; its final count is reported
+separately when it lands. The patch and the new test file are in this
+repo under <code>integration/</code>.</p>
+<p><b>Intelligence Accounting.</b> <code>ia_integration.py</code> converts
+ILI cost lines and requalification tasks into IA consumption postings in
+the ia.py form, with the delivery fingerprint as
+<code>reference_fingerprint</code>. NOT MEASURED lines become null, IA's
+own not-measured convention. The postings
+(<code>qualification/ia-postings.json</code>) were validated with the real
+ia.py: the statement books Consumed tokens 5,767 (2,287 requalification
+plus 3,480 probe runs), cost_minor 0, and compute_seconds as not measured
+with the recorded partial, exactly the intended semantics. The IA suite
+stays green: 29 of 29. Wall time is carried in the posting note only,
+because IA has no wall-clock field and folding it into compute_seconds
+would misstate whose compute it was.</p>
+
+<h2>Publication (step 8)</h2>
+<p>Home: <a href="https://github.com/rrglab/intelligence-lifecycle">rrglab/intelligence-lifecycle</a>
+(public, Apache 2.0, Copyright 2026 REHT Research Group, homepage
+https://reht.dev). First commit
+<code>a15ad11f6fd6419a3d77288050ffff5d65d4d92f</code> carries the
+instrument, tests, baseline and qualification records, the JevRouter
+integration artefacts, and the institution documents (agreement,
+scorecard, CEO one-pager). Read-back verification: 14 of 14 checked files
+byte-identical between the local staging copy and GitHub, including the
+code, the records and all three institution documents. The gh active
+account on the VPS was restored to nsolland after the repo creation.
+This report and the records are additionally mirrored to nsolland/Index
+under <code>reports/2026-12-22/intelligence-lifecycle/</code>.</p>
+<p>Independent verification: a separate pass, not this builder's test
+run, re-runs the suite and the change injection for three dimensions
+from the published artefacts; its outcome is appended to this report
+when it lands.</p>
+
+<h2>Test totals</h2>
+<p>Instrument: 40 of 40 (17 original plus 23 new). IA: 29 of 29.
+JevRouter targeted: 8 of 8, typecheck clean. Injection: 9 of 9 detected,
+0 missed, 0 false alarms on the unchanged baseline.</p>
+</body>
+</html>

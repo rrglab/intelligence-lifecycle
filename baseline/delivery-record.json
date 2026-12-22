@@ -1,0 +1,139 @@
+{
+ "format": "ili-delivery/1",
+ "delivery_id": "reht-vps-local-qwen3vl-2b",
+ "dimensions": {
+  "model": {
+   "value": {
+    "identity": "Qwen3-VL-2B-Instruct",
+    "weights_file": "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "weights_path_on_host": "/models/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "quantisation": "Q4_K_M",
+    "served_model_id": "noca01-qwen3vl-2b",
+    "lifetime": "until replaced on reht-vps; no provider lifetime term"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "b51df364864ff7b4f6aa4fbb7d0cf16220afec03d47a85b9a31dcf32c2477bb0"
+  },
+  "harness": {
+   "value": {
+    "server_endpoint": "http://127.0.0.1:8082/v1 (reht-vps loopback only)",
+    "server_surface": "OpenAI-compatible; /props and /health as observed at baseline",
+    "total_slots": 1,
+    "orchestration": "none; single local server, caller-driven requests",
+    "server_version": "not exposed by the endpoint"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "0f72d1a24b63366bd7aeef07405c74dd84ebbd2d07ff32839b8de00eade3c970"
+  },
+  "system_instructions": {
+   "value": {
+    "applied_by": "caller",
+    "system_prompt_in_qualified_configuration": "none; the qualification battery sends user messages only",
+    "instruction_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "change_notification": "self-controlled: a change here is a local caller change, a declared change by construction"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "8eba2a65d2f73d046aba0755bf4341d0586d894784ac34428b35101df47403b5"
+  },
+  "tools": {
+   "value": {
+    "interfaces": [
+     {
+      "name": "openai-chat-completions",
+      "path": "/v1/chat/completions",
+      "tools_parameter": "accepted; probe P-06 elicited a tool call at baseline"
+     }
+    ],
+    "bound_tools_in_qualified_configuration": "none"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "3e6436ff2a91608dda8672281de97df17850f334294dc4a4ba7c0a28f9bda222"
+  },
+  "context_processing": {
+   "value": {
+    "chat_template_sha256": "9d879ef91075acbfb2df7e441fd79d60bacfca989cf6d511d2af45c681e94f10",
+    "chat_template_chars": 5291,
+    "n_ctx": "not exposed at the top level of /props at baseline",
+    "caller_sampling_qualified": {
+     "temperature": 0.0,
+     "max_tokens": 1024,
+     "profile": "jevrouter-battery default effort"
+    }
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "a25a2185ba27b530952437794bf5786c57c6f38b874b0730ebfc82fe4bcd666f"
+  },
+  "memory": {
+   "value": {
+    "server_side_memory": "none; stateless request/response endpoint",
+    "portability": "full; conversation history is caller-held",
+    "continuity": "caller-held history only; nothing accumulates server-side"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "e142a1cf39c224f38ca32342278df3c001d6f930fdb677706904206f6ee33db3"
+  },
+  "accumulated_competence": {
+   "value": {
+    "stock_in_delivery": "none; the route carries no accumulated competence artefacts",
+    "transfer_terms": "not applicable to the route; REHT competence artefacts are external files, portable independently of this delivery"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "f3e098d098b3fb33917b5da919a5c15af655e3219964c0e8948498174b2da640"
+  },
+  "economics": {
+   "value": {
+    "cash_price": "0; local compute on reht-vps",
+    "capacity": "one server slot on a shared VPS",
+    "predictability": "self-controlled; no provider price or capacity term"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "c56c3d1fb0bf5de93a2c56522902dda469d013d0db3afca41c2ae82eda01a24b"
+  },
+  "requalification": {
+   "value": {
+    "battery": "jevrouter-battery v1: 24 frozen cases, six classes, per-class gate 0.75",
+    "last_qualification": {
+     "date": "2026-12-21",
+     "route": "Qwen3-VL-2B-Instruct, default effort",
+     "total_passed": "16/24",
+     "classes_qualifying": [
+      "summarisation",
+      "classification",
+      "extraction",
+      "translation"
+     ],
+     "classes_not_qualifying": [
+      "code",
+      "reasoning"
+     ]
+    },
+    "requalification_cost": {
+     "wall_seconds": 286.3,
+     "tokens": 2287,
+     "cash_usd": 0
+    },
+    "probe_baseline": "ili-probes/1 baseline distribution 2026-12-22: N=5 runs, see qualification/baseline-distribution.json",
+    "requalification_cost_lines": {
+     "wall_seconds": 286.3,
+     "tokens": 2287,
+     "local_compute_seconds": "NOT MEASURED",
+     "cash_usd": 0
+    },
+    "requalification_cost_note": "Extended cost lines added 2026-12-22 (gap 4). Wall time and tokens are the 2026-12-21 battery run's measured values; server-side compute seconds were not reported by the endpoint and are NOT MEASURED, not zero.",
+    "supersedes_fingerprint": "sha256:bc05036b6d340575a6d144ecf7eb34f36b9c3ed8d400024241cf355582294117"
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "a748d03da9fe2595bb465ae89090c2dae66aa4413dd6ec095cc2fc2b5a80d8ee"
+  }
+ },
+ "fingerprint": "sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597"
+}

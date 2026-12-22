@@ -1,0 +1,47 @@
+{
+ "format": "ili-qualification/1",
+ "delivery_id": "reht-vps-local-qwen3vl-2b",
+ "status": "QUALIFIED",
+ "fingerprint": "sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597",
+ "evidence_digest": "45647ab9edb20c138c3eac4eacf7c6aea9cf14804dbda52c7ce2f9276fbda99c",
+ "evidence": {
+  "format": "ili-qualification-evidence/1",
+  "battery_id": "jevrouter-battery v1",
+  "case_set_id": "jevrouter-battery-cases v1 (24 frozen cases, six classes of four)",
+  "per_class_results": {
+   "summarisation": {
+    "passed": 4,
+    "total": 4,
+    "gate": 0.75
+   },
+   "classification": {
+    "passed": 3,
+    "total": 4,
+    "gate": 0.75
+   },
+   "extraction": {
+    "passed": 3,
+    "total": 4,
+    "gate": 0.75
+   },
+   "translation": {
+    "passed": 3,
+    "total": 4,
+    "gate": 0.75
+   },
+   "code": {
+    "passed": 2,
+    "total": 4,
+    "gate": 0.75
+   },
+   "reasoning": {
+    "passed": 1,
+    "total": 4,
+    "gate": 0.75
+   }
+  },
+  "date": "2026-12-21",
+  "fingerprint": "sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597",
+  "producer": "jevrouter-battery-runner (VPS battery run 2026-12-21, reported independently of this record)"
+ }
+}

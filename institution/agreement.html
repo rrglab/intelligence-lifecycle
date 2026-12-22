@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intelligence Lifecycle Agreement, Schedule Draft</title>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; color: #000; background: #fff; max-width: 860px; margin: 2em auto; padding: 0 1.2em; line-height: 1.25; font-size: 17px; }
+h1 { font-size: 1.7em; line-height: 1.15; margin-bottom: 0.2em; }
+h2 { font-size: 1.25em; line-height: 1.15; margin-top: 1.6em; border-bottom: 1px solid #000; padding-bottom: 0.15em; }
+h3 { font-size: 1.05em; line-height: 1.15; margin-top: 1.2em; }
+p, li { line-height: 1.25; }
+.status { border: 2px solid #000; padding: 0.8em 1em; margin: 1em 0; }
+.status p { margin: 0.3em 0; }
+.clause { margin: 0.6em 0 0.6em 1.2em; }
+.clauseno { font-weight: bold; }
+table { border-collapse: collapse; margin: 0.8em 0; width: 100%; }
+th, td { border: 1px solid #666; padding: 0.35em 0.5em; text-align: left; vertical-align: top; font-size: 0.92em; line-height: 1.25; }
+th { background: #eee; }
+.small { font-size: 0.88em; }
+.sig { margin-top: 2.5em; }
+.sig td { border: none; padding: 1.2em 0.5em 0.2em 0; }
+</style>
+</head>
+<body>
+
+<h1>Intelligence Lifecycle Agreement</h1>
+<p><strong>Schedule to a Provider Agreement: lifecycle, change control and requalification terms for a qualified intelligence delivery</strong></p>
+
+<div class="status">
+<p><strong>Status: DRAFT FOR DISCUSSION. EXPERIMENTAL.</strong> This schedule is a buyer-side draft prepared by REHT Research Group. It is not legal advice and has not been reviewed by counsel in any jurisdiction.</p>
+<p><strong>Market status, stated plainly:</strong> as of 22 December 2026, no provider is known to offer these terms. A provider-by-provider measurement against primary sources accompanies this draft (Provider Scorecard, same date). This schedule is written so that the distance between what a buyer needs and what the market offers can be negotiated clause by clause, not discovered incident by incident.</p>
+<p><strong>Governing principle:</strong> no silent, material behaviour changes in a qualified intelligence delivery.</p>
+</div>
+
+<h2>Recitals</h2>
+<p>A. The Buyer procures an intelligence delivery as a production input. The delivery's value to the Buyer depends on its behaviour remaining the behaviour the Buyer qualified, in the same way that a specification, a batch identity and a change notification duty govern the Buyer's other critical inputs.</p>
+<p>B. A model version alone does not define the delivery. The same model weights, served through a changed harness, changed provider-side instructions, changed tool handling, changed context processing or changed safety filtering, are a different operative delivery. The Parties therefore agree to bind the whole delivery, including the parts of it the Provider does not expose.</p>
+<p>C. This Schedule attaches to and forms part of the agreement between the Parties identified in the signature block (the "Main Agreement"). In the event of conflict between this Schedule and the Main Agreement on a matter within the scope of this Schedule, this Schedule prevails.</p>
+
+<h2>Article 1. Definitions</h2>
+<p class="clause"><span class="clauseno">1.1 "Delivery"</span> means the complete operative intelligence delivery identified in the Qualification Baseline: the Model, the Harness, the System Instructions, the Tool Interfaces, the Context Processing, the Memory functions, and the serving configuration, taken together, as accessed by the Buyer under the Main Agreement.</p>
+<p class="clause"><span class="clauseno">1.2 "Model"</span> means the versioned model artefact (weights and associated configuration) identified by its pinned version identifier in the Qualification Baseline.</p>
+<p class="clause"><span class="clauseno">1.3 "Harness"</span> means all Provider-side machinery that shapes the Model's operative behaviour around the weights, including serving and routing configuration, orchestration, tool and function-call handling, context assembly and truncation, caching behaviour that can affect outputs, decoding defaults, and safety or policy filtering applied before or after generation.</p>
+<p class="clause"><span class="clauseno">1.4 "System Instructions"</span> means instructions, prompts, policies or behavioural directives applied by the Provider to the Delivery, at any layer, that are not supplied by the Buyer.</p>
+<p class="clause"><span class="clauseno">1.5 "Tool Interface"</span> means each application programming interface, function-calling schema, structured output schema, and tool definition through which the Buyer or the Delivery invokes capabilities.</p>
+<p class="clause"><span class="clauseno">1.6 "Context Processing"</span> means the Provider's documented handling of the Buyer's submitted context, including ordering, truncation, summarisation, retrieval augmentation applied by the Provider, and context window behaviour.</p>
+<p class="clause"><span class="clauseno">1.7 "Memory"</span> means Buyer data retained by the Delivery across interactions at the Provider, including conversation history, stored state, profiles, and derived representations of the Buyer or the Buyer's users.</p>
+<p class="clause"><span class="clauseno">1.8 "Accumulated Competence"</span> means the artefacts and adaptations the Buyer has built on the Delivery over time, including fine-tuned or adapted models, tuned prompts and thresholds, evaluation assets, stored Memory, and workflow configurations, insofar as their value depends on the Delivery's behaviour.</p>
+<p class="clause"><span class="clauseno">1.9 "Qualification Baseline"</span> means the record established under Article 2, consisting of the Delivery Fingerprint (Annex A) and the Probe Baseline (Annex B).</p>
+<p class="clause"><span class="clauseno">1.10 "Qualified"</span> means the state of a Delivery whose current fingerprint matches the Qualification Baseline, or which has passed Requalification under Article 12 after a Material Change. A Delivery that is not Qualified is "NOT QUALIFIED", and the Buyer is under no obligation to treat its outputs as continuous with the qualified Delivery.</p>
+<p class="clause"><span class="clauseno">1.11 "Material Change"</span> means any change to any component of the Delivery that alters, or could reasonably be expected to alter, the Delivery's behaviour on the Buyer's tasks, including a change of Model version, a change to the Harness, a change to System Instructions, a backwards-incompatible change to a Tool Interface, a change to Context Processing, a change to Memory retention or behaviour, a reduction of committed capacity, and the retirement or replacement of any component. A change is material whether or not the Provider considers it an improvement.</p>
+<p class="clause"><span class="clauseno">1.12 Change classes.</span> A Material Change is (a) "Declared" when the Provider notifies it under Article 11 before it takes effect; (b) "Detected" when the Buyer establishes it by fingerprint comparison or by a change in a Provider-published version identifier; (c) "Suspected Silent" when the Probe Baseline diverges beyond the tolerance in Annex B without a corresponding Declared or Detected change.</p>
+
+<h2>Article 2. Term and Qualification Baseline</h2>
+<p class="clause"><span class="clauseno">2.1 Term.</span> This Schedule runs for twelve (12) months from the Baseline Date (the "Term"), and renews for successive twelve-month terms on requalification under Article 12 unless either Party gives notice of non-renewal at least ninety (90) days before expiry.</p>
+<p class="clause"><span class="clauseno">2.2 Baseline.</span> On or before the Baseline Date, the Parties shall record the Qualification Baseline: the Delivery Fingerprint in the form of Annex A, covering every dimension listed there, and the Probe Baseline in the form of Annex B, being the recorded outputs of the agreed behavioural probe set run against the Delivery as delivered at the Baseline Date.</p>
+<p class="clause"><span class="clauseno">2.3 Hidden components.</span> Where a component of the Delivery is not exposed by the Provider (including provider-side System Instructions and internal Harness configuration), the Provider shall identify it in the Fingerprint by description and by the version or revision identifier the Provider uses internally, or, where no such identifier exists, shall record it as "unversioned, probe-covered", in which case the Probe Baseline is the operative record for that component. Absence of an identifier does not remove the component from the scope of this Schedule.</p>
+<p class="clause"><span class="clauseno">2.4 Buyer artefacts.</span> The Baseline shall include an inventory of the Buyer's Accumulated Competence artefacts known at the Baseline Date, in the form of Annex A, section 10.</p>
+
+<h2>Article 3. Model: version binding and lifetime</h2>
+<p class="clause"><span class="clauseno">3.1 Pinning.</span> The Delivery shall serve the Model version pinned in the Qualification Baseline. The Provider shall not substitute, repoint, alias or route requests addressed to the pinned version to any other model version, whether or not the Provider considers the substitute equivalent or better.</p>
+<p class="clause"><span class="clauseno">3.2 Lifetime.</span> The pinned Model version shall remain available to the Buyer, behaviour-identical, for the whole Term. Retirement of the pinned version shall not take effect during the Term.</p>
+<p class="clause"><span class="clauseno">3.3 Retirement notice.</span> Notice of retirement of the pinned Model version shall be given at least twelve (12) months before the retirement date and, for the avoidance of doubt, no retirement date may fall within the Term. Notice shall be given by email to the Buyer's designated address and through the Provider's machine-readable lifecycle interface where one exists.</p>
+<p class="clause"><span class="clauseno">3.4 No emergency exception within the Term.</span> Safety or legal necessity may require the Provider to act faster than clause 3.3 allows. In that case the Provider shall notify the Buyer as early as possible, shall state the ground, and the event is a Material Change for the purposes of Articles 12 and 13, with cost allocation under clause 12.4(b).</p>
+
+<h2>Article 4. Harness: version binding and lifetime</h2>
+<p class="clause"><span class="clauseno">4.1 Binding.</span> The Harness is part of the Delivery. The Harness version or configuration recorded in the Qualification Baseline shall not change during the Term except as a Declared Material Change under Article 11.</p>
+<p class="clause"><span class="clauseno">4.2 Routing.</span> The Provider shall not change routing, region selection, load-dependent serving behaviour or caching behaviour in a way that can alter outputs for the Buyer's requests, except as a Declared Material Change. Where the Provider's serving architecture cannot guarantee output-neutral routing, that limitation shall be recorded in the Fingerprint and the affected components treated as probe-covered under clause 2.3.</p>
+<p class="clause"><span class="clauseno">4.3 Security patches.</span> A patch that the Provider reasonably demonstrates does not affect outputs is not a Material Change. The Provider shall log such patches in the Change Record under Article 11 and the log is available to the Buyer on request.</p>
+
+<h2>Article 5. System Instructions: change notification</h2>
+<p class="clause"><span class="clauseno">5.1 Notification duty.</span> The Provider shall notify the Buyer of any change to System Instructions at least ninety (90) days before the change takes effect for the Buyer's Delivery.</p>
+<p class="clause"><span class="clauseno">5.2 Machine-readable change record.</span> Each notification under this Article shall be accompanied by a machine-readable change record stating: the component changed; the prior and new version or revision identifiers; the effective date; a substantive description of the behavioural intent of the change; and whether the Provider assesses the change as behaviour-affecting for typical workloads. The record format is the Provider's own, provided it carries those fields and is delivered through a stable channel (an API endpoint, a signed feed, or email to the designated address with the record attached in a structured format).</p>
+<p class="clause"><span class="clauseno">5.3 Content confidentiality.</span> Nothing in this Article requires the Provider to disclose the literal text of its System Instructions. The duty is to disclose that a change occurred, when, and with what intended behavioural effect, in time for the Buyer to requalify.</p>
+
+<h2>Article 6. Tool Interfaces: versioned interfaces and deprecation windows</h2>
+<p class="clause"><span class="clauseno">6.1 Versioning.</span> Each Tool Interface in the Delivery shall carry a version identifier. The version recorded in the Qualification Baseline shall remain functional for the whole Term.</p>
+<p class="clause"><span class="clauseno">6.2 Deprecation window.</span> Deprecation of a Tool Interface version, and any backwards-incompatible change to a Tool Interface, requires at least twelve (12) months' notice and shall not take effect during the Term. The prior version shall be supported in parallel until the deprecation date.</p>
+<p class="clause"><span class="clauseno">6.3 Behavioural equivalence of schemas.</span> A change to validation, defaults, error behaviour or output schema of a Tool Interface that alters results for previously valid requests is a Material Change, whether or not the version identifier changes.</p>
+
+<h2>Article 7. Context Processing: documented changes</h2>
+<p class="clause"><span class="clauseno">7.1 Documentation.</span> The Provider shall document, in the Qualification Baseline, the Context Processing behaviour of the Delivery: effective context limits, ordering and truncation rules, and any Provider-side retrieval, summarisation or transformation applied to submitted context.</p>
+<p class="clause"><span class="clauseno">7.2 Change control.</span> Any change to documented Context Processing is a Material Change and shall be notified under Article 11 at least ninety (90) days before it takes effect, with a machine-readable change record under clause 5.2.</p>
+
+<h2>Article 8. Memory: portability and continuity</h2>
+<p class="clause"><span class="clauseno">8.1 Export.</span> The Buyer may at any time export all Memory held by the Delivery in a documented, machine-readable and usable form, without charge beyond the fees in the Main Agreement. Export shall be complete: derived representations that the Delivery uses shall be included, or their exclusion stated in writing with reasons.</p>
+<p class="clause"><span class="clauseno">8.2 Continuity across changes.</span> A Material Change shall not destroy, truncate or silently alter Memory. Where a change makes prior Memory unusable by the changed Delivery, the Provider shall state this in the change notification, shall preserve the exported form, and the event is treated under Article 9 as a competence loss event.</p>
+<p class="clause"><span class="clauseno">8.3 Exit export.</span> On expiry or termination, the Provider shall make the full Memory export available for at least ninety (90) days after the end date.</p>
+
+<h2>Article 9. Accumulated Competence: preservation and transferability</h2>
+<p class="clause"><span class="clauseno">9.1 Preservation.</span> The Provider shall not retire, disable or alter any mechanism on which the Buyer's Accumulated Competence depends (including fine-tuning and adaptation endpoints, stored configurations, and evaluation assets held by the Provider) during the Term, except as a Declared Material Change with the notice periods of Articles 3 and 6, whichever is longer for the component concerned.</p>
+<p class="clause"><span class="clauseno">9.2 Transferability.</span> Where an Accumulated Competence artefact can be exported (including adapted model weights or their portable equivalents, where the Main Agreement permits), the Provider shall provide the export in a documented format. The Buyer acknowledges that some artefacts are inseparable from the Delivery; clause 9.3 governs those.</p>
+<p class="clause"><span class="clauseno">9.3 Loss Statement.</span> Where Accumulated Competence cannot survive a change or an exit, the Provider shall deliver, before the change takes effect, a written Loss Statement identifying: the artefacts affected; why they cannot be preserved or transferred; the Buyer's recorded investment in them as inventoried in the Baseline (or a statement that the inventory does not cover them); and the Provider's recommended reconstruction path. A Loss Statement does not discharge the Provider's obligations under Articles 12 and 13.</p>
+<p class="clause"><span class="clauseno">9.4 No silent destruction.</span> Deletion or disablement of a Buyer artefact by the Provider without the notice required by this Article is an Undeclared Material Change under Article 13, whether or not the Delivery's model behaviour changed.</p>
+
+<h2>Article 10. Economics: price and capacity predictability</h2>
+<p class="clause"><span class="clauseno">10.1 Price stability.</span> The prices for the Delivery as recorded in the Qualification Baseline shall not increase during the Term. If the Main Agreement provides for indexation, increases are capped at the index named there and take effect only at renewal.</p>
+<p class="clause"><span class="clauseno">10.2 Capacity.</span> The committed capacity recorded in the Baseline (rate limits, throughput, concurrency, and any provisioned capacity) shall not be reduced during the Term except as a Declared Material Change. A reduction in effective capacity that results from a Provider-side change, including reallocation at a model retirement or an automatic upgrade of the Buyer's deployment to a different model, is a Material Change regardless of how the Provider labels it.</p>
+<p class="clause"><span class="clauseno">10.3 No forced migration economics.</span> The Provider shall not make continued use of the qualified Delivery conditional on purchasing a different product, tier or commitment during the Term.</p>
+
+<h2>Article 11. Change control: classes, notice, evidence</h2>
+<p class="clause"><span class="clauseno">11.1 Declared changes.</span> The Provider shall declare every Material Change before it takes effect, with the notice period set for its component in Articles 3 to 10 (and in no case less than ninety (90) days), accompanied by the machine-readable change record of clause 5.2.</p>
+<p class="clause"><span class="clauseno">11.2 Detected changes.</span> If the Buyer detects a change by fingerprint comparison or version identifier change that the Provider has not declared, the Buyer may serve a Detection Notice. The Provider shall, within fifteen (15) business days, either confirm the change (whereupon it is treated as a Declared change notified on the date of the Detection Notice, and the notice periods run from that date) or refute it with evidence sufficient to identify the component's current version and configuration.</p>
+<p class="clause"><span class="clauseno">11.3 Suspected Silent changes.</span> If the Probe Baseline diverges beyond the tolerance in Annex B and no Declared or Detected change accounts for the divergence, either Party may invoke a joint investigation. Pending its outcome, and from the date divergence was recorded, the Delivery is NOT QUALIFIED. The Provider shall cooperate in the investigation, including by identifying changes in probe-covered components during the relevant window.</p>
+<p class="clause"><span class="clauseno">11.4 Change Record.</span> The Provider shall maintain a single Change Record for the Delivery, listing every change to every component (including changes assessed as non-material, with the assessment), retained for the Term plus twelve (12) months and available to the Buyer on request.</p>
+
+<h2>Article 12. Requalification</h2>
+<p class="clause"><span class="clauseno">12.1 Loss of qualification.</span> On any Material Change, of any class, the Delivery returns to NOT QUALIFIED from the effective date of the change (or, for Undeclared changes, from the date the change in fact took effect, as established under Article 11 or 13). It remains NOT QUALIFIED until Requalification is complete.</p>
+<p class="clause"><span class="clauseno">12.2 Procedure.</span> Requalification consists of: (a) an updated Delivery Fingerprint for the changed Delivery; (b) a fresh Probe Baseline run, compared against the prior baseline with divergences reported per probe; (c) the Buyer's acceptance battery, being the Buyer's own task-level evaluation, run by the Buyer with the Provider's reasonable cooperation and, where the change is Provider-initiated, with evaluation access and credits sufficient to run it; and (d) a written Requalification Record signed by both Parties, establishing the new Qualification Baseline. The prior Baseline is retained and remains the reference for loss assessment under Article 9.</p>
+<p class="clause"><span class="clauseno">12.3 Continuity during requalification.</span> Where technically possible, the Provider shall keep the prior qualified Delivery available to the Buyer until Requalification completes or the Buyer elects to move. Where that is impossible, the Provider shall say so in the change notification, before the change takes effect.</p>
+<p class="clause"><span class="clauseno">12.4 Cost allocation.</span> (a) Buyer-initiated changes: the Buyer bears its own requalification costs. (b) Provider-initiated Declared changes: the Provider bears the cost of evaluation access and credits under clause 12.2(c), and the Buyer's reasonable internal requalification cost is addressed by a service credit of the amount recorded in the Baseline (or, if none is recorded, one month of the Delivery's fees). (c) Undeclared Material Changes: the Provider bears all requalification costs, internal and external, in addition to the remedies in Article 13.</p>
+<p class="clause"><span class="clauseno">12.5 No waiver by use.</span> The Buyer's continued use of a NOT QUALIFIED Delivery does not constitute acceptance of the change, waiver of qualification, or consent to a new Baseline.</p>
+
+<h2>Article 13. Remedies for Undeclared Material Change</h2>
+<p class="clause"><span class="clauseno">13.1 Definition.</span> An "Undeclared Material Change" is a Material Change that took effect without the declaration and notice required by Article 11, including a Suspected Silent change that the investigation under clause 11.3 establishes was a Provider-side change, and any breach of clauses 3.1, 8.2, 9.4 or 10.2.</p>
+<p class="clause"><span class="clauseno">13.2 Remedies.</span> On an Undeclared Material Change, the Buyer may, in addition to any other rights: (a) require the Provider to restore the prior qualified Delivery, where technically possible, within thirty (30) days; (b) terminate the Main Agreement for cause with effect from the change date, with refund of fees paid for the period in which the Delivery was NOT QUALIFIED by reason of the change; (c) recover its reasonable requalification and migration costs under clause 12.4(c); and (d) receive the Loss Statement under clause 9.3 for any Accumulated Competence destroyed, whether or not the Buyer terminates.</p>
+<p class="clause"><span class="clauseno">13.3 Evidence.</span> The Qualification Baseline, the Probe Baseline records, and the Change Record are admissible between the Parties as the primary evidence of what the Delivery was and when it changed. The burden of showing that a divergence was not a Provider-side change rests on the Provider for probe-covered components, because those components are within the Provider's exclusive control.</p>
+
+<h2>Article 14. Exit</h2>
+<p class="clause"><span class="clauseno">14.1 Transition.</span> On expiry or termination for any reason, the Provider shall provide the Memory export under clause 8.3, the Accumulated Competence exports available under clause 9.2, and a final Loss Statement under clause 9.3 for the remainder.</p>
+<p class="clause"><span class="clauseno">14.2 Survival.</span> Articles 9, 12.4, 13 and this Article survive expiry or termination in respect of changes and losses arising during the Term.</p>
+
+<h2>Annex A. Delivery Fingerprint (form)</h2>
+<table>
+<tr><th style="width:26%">Dimension</th><th>Recorded at Baseline</th></tr>
+<tr><td>1. Model</td><td>Pinned version identifier; provider lifecycle stage; retirement date if any; notice commitment reference.</td></tr>
+<tr><td>2. Harness</td><td>Harness version or configuration identifier; or "unversioned, probe-covered" per component (serving, routing, orchestration, tool handling, filtering).</td></tr>
+<tr><td>3. System Instructions</td><td>Revision identifier or description per instruction layer; or "unversioned, probe-covered".</td></tr>
+<tr><td>4. Tool Interfaces</td><td>Version identifier and schema digest for each interface in use.</td></tr>
+<tr><td>5. Context Processing</td><td>Documented limits, ordering, truncation and transformation behaviour, with document reference and date.</td></tr>
+<tr><td>6. Memory</td><td>Memory functions in use; retention terms; export format and mechanism.</td></tr>
+<tr><td>7. Accumulated Competence</td><td>Inventory of Buyer artefacts dependent on the Delivery (see section 10 below).</td></tr>
+<tr><td>8. Economics</td><td>Prices per unit as at Baseline; committed capacity (rate limits, throughput, concurrency); requalification credit amount under clause 12.4(b).</td></tr>
+<tr><td>9. Requalification</td><td>Probe set reference; acceptance battery reference; named contacts and notice addresses for both Parties.</td></tr>
+<tr><td>10. Competence inventory</td><td>Artefact; type (adapted model, prompt or threshold set, evaluation asset, stored Memory, workflow configuration); date created; reconstruction cost estimate if known.</td></tr>
+</table>
+
+<h2>Annex B. Probe Baseline (form)</h2>
+<p>B.1 The probe set is a fixed set of tasks, prompts and tool-use exercises agreed by the Parties, designed to exercise the behaviour the Buyer depends on, including behaviour attributable to probe-covered components (Harness and System Instructions).</p>
+<p>B.2 At the Baseline Date, and at each Requalification, the probe set is run against the Delivery under recorded conditions. Outputs are scored against pre-agreed expected behaviour: exact match where the task is deterministic, and an agreed scoring band where it is not.</p>
+<p>B.3 The tolerance is the maximum aggregate and per-probe divergence that the Parties accept as no change. Divergence beyond tolerance, unexplained by a Declared or Detected change, is a Suspected Silent change under clause 11.3.</p>
+<p>B.4 Probe runs may be initiated by either Party at any time on reasonable notice. Records of every run (inputs, outputs, scores, Delivery fingerprint at run time) are retained by both Parties.</p>
+
+<table class="sig">
+<tr><td>For the Buyer:<br><br>_________________________<br>Name, title, date</td>
+<td>For the Provider:<br><br>_________________________<br>Name, title, date</td></tr>
+</table>
+
+<p class="small">Prepared by REHT Research Group, 22 December 2026. Part of the Intelligence Lifecycle Intelligence standard (proposed, not implemented as market practice). Companion documents: Provider Scorecard (primary-source measurement, same date) and the measurement instrument build (delivery record, fingerprint and behavioural probes).</p>
+
+</body>
+</html>

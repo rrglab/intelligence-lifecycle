@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Provider Scorecard: Intelligence Lifecycle Intelligence, measured 2026-12-22</title>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; color: #000; background: #fff; max-width: 980px; margin: 2em auto; padding: 0 1.2em; line-height: 1.25; font-size: 16px; }
+h1 { font-size: 1.6em; line-height: 1.15; margin-bottom: 0.2em; }
+h2 { font-size: 1.25em; line-height: 1.15; margin-top: 1.6em; border-bottom: 1px solid #000; padding-bottom: 0.15em; }
+h3 { font-size: 1.05em; line-height: 1.15; margin-top: 1.2em; }
+p, li { line-height: 1.25; }
+.status { border: 2px solid #000; padding: 0.8em 1em; margin: 1em 0; }
+.status p { margin: 0.3em 0; }
+table { border-collapse: collapse; margin: 0.8em 0; width: 100%; }
+th, td { border: 1px solid #666; padding: 0.35em 0.5em; text-align: left; vertical-align: top; font-size: 0.85em; line-height: 1.25; }
+th { background: #eee; }
+.small { font-size: 0.88em; }
+.src { font-size: 0.85em; color: #222; }
+</style>
+</head>
+<body>
+
+<h1>Provider Scorecard</h1>
+<p><strong>Measured distance between the Intelligence Lifecycle Agreement (draft schedule, 12-month term) and what six providers actually commit to, from their own published text</strong></p>
+
+<div class="status">
+<p><strong>Method.</strong> Primary sources only: each provider's own lifecycle, deprecation, versioning and terms pages, read 22 December 2026. No dimension is scored from secondary commentary. Where a provider's text binds nothing on a dimension, the cell reads NOT COMMITTED. Where a primary source could not be read directly, the cell or note reads UNVERIFIED with the reason. Documentation practice is distinguished from binding terms throughout: a policy page is a statement of current practice, not a contractual commitment, unless it appears in the provider's terms.</p>
+<p><strong>Headline result.</strong> No provider offers the agreement's terms. Exactly one dimension of nine is offered at or beyond the agreement's level by anyone: the model dimension, by TypeSafe, for one labelled model line. The harness, system instructions, context processing, memory, accumulated competence and requalification dimensions are contractually empty at every provider measured.</p>
+</div>
+
+<h2>1. The distance table</h2>
+<p>Each cell gives the provider's actual position in one line. The agreement's clause is the column benchmark: pinned and stable for a 12-month term, with notice, export and requalification as drafted.</p>
+
+<table>
+<tr>
+<th style="width:13%">Dimension (agreement clause)</th>
+<th>OpenAI</th>
+<th>Anthropic</th>
+<th>Google (Vertex AI / Gemini API)</th>
+<th>Microsoft Azure OpenAI (Foundry)</th>
+<th>AWS Bedrock</th>
+<th>TypeSafe</th>
+</tr>
+
+<tr>
+<td><strong>1. Model</strong>: pinned version, available and behaviour-identical for the 12-month term; retirement notice at least 12 months</td>
+<td>Notice-based only: at least 6 months for GA models, 3 months for specialised variants, about 2 weeks for previews; safety exception can shorten. No minimum lifetime.</td>
+<td>At least 60 days' notice before retirement of publicly released models; per-model "not sooner than" dates published. Shortest floor of the majors.</td>
+<td>No minimum notice stated for Gemini API models; dates are earliest-possible. Cloud terms give 12 months for discontinuing a Service, not for retiring a model. Vertex/Agent Platform sets per-model dates; some model classes can go 45 days after a replacement.</td>
+<td>Strongest of the platforms: retirement date set at launch; minimum GA lifecycle 6 or 12 months by family; at least 60 days' notice; emergency retirement exception; dates not extendable.</td>
+<td>Per-model "EOL no sooner than" date on the model card; Legacy notice 6 months or 45 days by model; models launched before 7 Sep 2026 carry at least 12 months on Bedrock and at least 6 months in Legacy.</td>
+<td><strong>Meets and exceeds:</strong> LTSafe models carry a guaranteed 24-month lifespan for Jev 1.16 and at least 12 months' notice before retirement of any LTSafe model.</td>
+</tr>
+
+<tr>
+<td><strong>2. Harness</strong>: harness version bound for the term; routing and serving changes are declared material changes</td>
+<td>NOT COMMITTED. Nothing binds the serving stack around a pinned snapshot.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED. On the Gemini API, deprecated model IDs are in documented cases automatically routed to a different model, so the serving layer can replace the model under the same identifier.</td>
+<td>Partial documentation commitment: the GA stage is defined as "Weights and APIs are fixed. Runtime patches for security vulnerabilities don't affect outputs." No harness versioning or lifetime; preview stage expressly allows weights, runtime and API schema to change.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED. Pinning binds the weights; the default endpoint "routes requests based on your location and current service load. Processing regions can vary between requests."</td>
+</tr>
+
+<tr>
+<td><strong>3. System instructions</strong>: change notification at least 90 days ahead, with a machine-readable change record</td>
+<td>NOT COMMITTED. No provider-side instruction change notification exists in the terms or the lifecycle documentation.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED. (Jev takes instructions from the customer per question; there is no provider system-prompt layer of the generative kind, and no change notification duty is stated for the behaviour-shaping layers that do exist.)</td>
+</tr>
+
+<tr>
+<td><strong>4. Tool interfaces</strong>: versioned interfaces; 12-month deprecation window; parallel support</td>
+<td>Partial: endpoint and feature deprecations are listed with notice dates on the deprecations page (for example an endpoint deprecated with about 6 months to shutdown). No terms-level deprecation window for tool and function-calling schemas.</td>
+<td>Partial: API is versioned by header, and parameter deprecations are published with the API version that removes them (temperature, top_p, top_k removed in API version 2026-10-21). No committed window.</td>
+<td>Partial at Service level: Cloud terms promise 12 months' notice before significantly modifying a customer-facing API in a backwards-incompatible manner, with law, security and burden exceptions; pre-GA excluded. Model-level tool behaviour is not covered by that promise in practice.</td>
+<td>Partial: GA stage defines APIs as fixed during GA; retirement process governs removal. No separate tool-interface deprecation window.</td>
+<td>Partial: the Customer Agreement commits to 12 months' notice before discontinuing material functionality of a generally available Service in the current published text; model-level interfaces follow the Bedrock lifecycle instead.</td>
+<td>Partial: versioned model IDs are the interface contract; new question types arrive by model version (Box requires Jev 1.14 or later), so interface change is version-bound. No deprecation window stated for the API itself.</td>
+</tr>
+
+<tr>
+<td><strong>5. Context processing</strong>: documented behaviour in the baseline; changes documented and notified</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED. Documentation practice is unusually candid: context limits per version are published, long context is an opt-in "Danger Zone" feature, and the docs warn that accuracy shifts as the state grows. None of it is a commitment.</td>
+</tr>
+
+<tr>
+<td><strong>6. Memory</strong>: export in usable form at any time; continuity across changes; exit export</td>
+<td>NOT COMMITTED for the API delivery. No export or continuity commitment for provider-side memory.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED.</td>
+<td>Not applicable by design, and therefore structurally satisfied: Jev holds no cross-request memory; the state is supplied by the customer in each request and never leaves the customer's own systems as an accumulated asset.</td>
+</tr>
+
+<tr>
+<td><strong>7. Accumulated competence</strong>: preservation or export; written loss statement where neither is possible</td>
+<td>Negative commitment in practice: fine-tuned versions follow the base model's shutdown schedule; the self-serve fine-tuning API itself shut down on 15 December 2026; fine-tuned weights are not exportable. Buyer competence dies with the base model, with no loss statement.</td>
+<td>NOT COMMITTED. Anthropic commits to long-term preservation of model weights on its own side; that is preservation by the provider, not transfer to the buyer.</td>
+<td>NOT COMMITTED. Tuned models are tied to their base model's lifecycle on the platform.</td>
+<td>Partial documentation: fine-tuned models follow a separate published retirement schedule for training and deployment. No export, no loss statement.</td>
+<td>Documented loss path: when a model enters Legacy, no new fine-tuning jobs; customised deployments created before Legacy may continue; everything ends at EOL. No export, no loss statement.</td>
+<td>Structurally satisfied by design: Jev is not fine-tuned or adapted with customer data and the same weights serve every account, so no competence accumulates on the provider side. The buyer's own artefacts (instructions, criteria, tuned thresholds) remain the buyer's. TypeSafe's own docs put the recheck cost on the buyer: "If you've tuned confidence thresholds, check them against your own data before switching versions."</td>
+</tr>
+
+<tr>
+<td><strong>8. Economics</strong>: prices fixed for the term; committed capacity not reduced</td>
+<td>NOT COMMITTED in standard terms: price changes on the pricing page take effect 14 days after posting; the Services Agreement prices usage by the order form and gives a termination right if an update materially reduces functionality, exercisable within five business days of notice. Capacity is not committed.</td>
+<td>NOT COMMITTED: published rates may be updated, effective the earlier of 30 days after posting or the customer's receipt of notice (Commercial Terms, section H.1).</td>
+<td>NOT COMMITTED: Cloud terms allow material changes to the agreement effective 30 days after posting; the 12-month discontinuation clause covers services and APIs, not model prices or capacity.</td>
+<td>NOT COMMITTED in the lifecycle documentation. Separately, the default retirement path changes the buyer's economics directly: Standard deployments are auto-upgraded to the replacement model at retirement, at the replacement's prices.</td>
+<td>NOT COMMITTED: fee increases for existing services require at least 30 days' notice under the Customer Agreement; Bedrock extended access after Legacy is priced by the provider, so the price of staying can rise during the notice period itself.</td>
+<td>NOT COMMITTED as a lock, best transparency in the set: rates are published per model, and the docs page itself announced the end of the introductory rate on a stated date (the standard rate applies automatically from 1 January 2027). No term price guarantee.</td>
+</tr>
+
+<tr>
+<td><strong>9. Requalification</strong>: on any material change the delivery returns to NOT QUALIFIED; named procedure; cost allocated</td>
+<td>NOT COMMITTED. No qualification state, no procedure, no cost allocation. The deprecations page advises buyers to test replacements against their own tasks; the cost sits with the buyer.</td>
+<td>NOT COMMITTED. The deprecations page advises thorough testing of replacements before the retirement date; the cost sits with the buyer.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED. Microsoft's migration guidance tells customers to evaluate candidate models against their own application, prompts and representative data; the cost sits with the buyer.</td>
+<td>NOT COMMITTED.</td>
+<td>NOT COMMITTED. The docs expressly hand the recheck to the buyer (thresholds, own data, own schedule). The pinned version's 24-month lifespan is what makes that cost avoidable for two years; it does not allocate it.</td>
+</tr>
+</table>
+
+<h2>2. Provider detail and sources</h2>
+
+<h3>OpenAI</h3>
+<p>Model: the deprecations page states the minimum notice periods directly: "Unless safety or compliance concerns require a faster timeline, we provide the following minimum notice periods before model retirement: Generally available models: at least 6 months. Specialized variants of generally available models and image generation models: at least 3 months. Preview models may be retired with much shorter notice, such as 2 weeks." Impacted customers are notified by email and in the documentation. This is a published policy, not a term of the Services Agreement. Competence: the same page states "Fine-tuned versions of the models listed above follow the same shutdown schedule as their underlying base models", and records that the self-serve fine-tuning API shut down on December 15, 2026, ahead of its original January 6, 2027 cutoff. Economics: the Services Agreement (effective May 1, 2025 version read) provides in section 2.3 that if an update materially reduces the Services' functionality, OpenAI will notify the customer, who may terminate within five business days of receipt by giving thirty days' notice; price changes on the pricing page are effective fourteen days after posting under OpenAI's published terms.</p>
+<p class="src">Sources: Deprecations, OpenAI API documentation, https://developers.openai.com/api/docs/deprecations (read in full). OpenAI Services Agreement, https://openai.com/policies/services-agreement/revisions/2025-05-01/ (sections 1.1, 1.2, 2.3, 6.1 read via the published text).</p>
+
+<h3>Anthropic</h3>
+<p>Model: the model deprecations page states: "For publicly released models, Anthropic gives at least 60 days' notice before retirement", announced on the page and by email to customers with active deployments on the Claude API. The status table publishes tentative retirement dates as "not sooner than" dates per model. The same page notes that partner-operated platforms (Amazon Bedrock, Google-managed Claude) set their own schedules. Competence: the page states that Anthropic "has committed to long-term preservation of model weights and other measures to help mitigate these impacts", referring to its deprecation and preservation commitments; preservation is Anthropic-side and creates no buyer export or transfer right. Interfaces: the page's parameter deprecation table shows request parameters removed in a named API version, evidence of version discipline without a committed window. Economics: Commercial Terms of Service (effective June 17, 2025), section H.1: fees are at the rates on the Model Pricing Page, and "Anthropic may update the published rates, to be effective the earlier of 30 days after the updates are posted by Anthropic or Customer otherwise receives Notice." Termination for convenience requires Anthropic to give 30 days' prior notice (section I.2).</p>
+<p class="src">Sources: Model deprecations, Claude Platform Docs, https://platform.claude.com/docs/en/about-claude/model-deprecations (read in full). Commercial Terms of Service, https://assets.claude.com/cbc0cee5a5580ef30c81ccf745ef439aa7c47921.pdf (sections H.1 and I.2).</p>
+
+<h3>Google (Vertex AI / Gemini API)</h3>
+<p>Two surfaces with different rules, which is itself a finding. At the terms level, the Google Cloud Platform Terms of Service, section 1.4, commit Google to "notify Customer at least 12 months before discontinuing any Service (or associated material functionality)" unless replaced by a materially similar service, and at least 12 months before "significantly modifying a Customer-facing Google API in a backwards-incompatible manner", with exceptions for law, material security risk and substantial economic or technical burden, and no application to pre-GA offerings. At the model level, that promise does not operate: the Gemini API publishes shutdown dates as the earliest possible date and states no minimum notice, and Vertex AI (now documented under the Gemini Enterprise Agent Platform) publishes per-model retirement dates, with short-availability model classes that can be shut down as early as 45 days after a replacement is released. Documented routing practice on the Gemini API: deprecated model IDs have been automatically routed to a different model from a stated date (for example gemini-2.5-pro requests routed to gemini-3.8-flash from December 1, 2026, and gemini-4-argon to gemini-4-carbon from December 15, 2026), meaning the identifier the buyer pinned stops denoting the model the buyer qualified while the endpoint keeps answering. The Vertex AI deprecations page lists feature deprecations with deprecation and shutdown dates roughly twelve months apart for platform features, which shows the terms-level discipline exists for features but is not applied to models.</p>
+<p class="src">Sources: Google Cloud Platform Terms of Service, section 1.4, https://cloud.google.com/terms/index-20200831 and the current terms text at https://admin.google.com/terms/cloud_platform/6/1/en/cloud_terms.html. Vertex AI deprecations, https://docs.cloud.google.com/vertex-ai/docs/deprecations (read). Gemini API deprecations page (Google AI for Developers): the page's own content on earliest-possible dates and automatic routing was read through republications of the page's tables (see Sources not read directly, below).</p>
+
+<h3>Microsoft Azure OpenAI (Microsoft Foundry)</h3>
+<p>Model: the Foundry Models lifecycle and support policy (classic portal version, read in full) defines five stages. Of GA it says: "Production-ready. Weights and APIs are fixed. Runtime patches for security vulnerabilities don't affect outputs." GA models follow "one of two minimum availability commitments: 6 months for rapidly evolving model families or 12 months for flagship models", every GA model gets a retirement date at launch and at least 60 days' notification before retirement, and retirement dates are not extendable. Preview models "can be retired at any time with a minimum 15-day notification" and are force-upgraded or terminated. Microsoft reserves an emergency retirement with shortened notice for compliance or security issues. The default retirement path for Global Standard, Data Zone Standard and Standard deployments is an automatic upgrade to the replacement model, on a rolling region-by-region schedule; provisioned deployments are not auto-upgraded. Microsoft selects the official replacement approximately 90 to 120 days before retirement. Fine-tuned models follow a separate retirement schedule for training and deployment. Note: secondary reporting describes an 18-month standard lifecycle in the newer Foundry portal documentation; the classic portal text read here states the 6 and 12 month minimums. The scorecard scores the text that was read.</p>
+<p class="src">Source: Foundry Models lifecycle and support policy (classic), Microsoft Learn, https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/model-retirements (read in full).</p>
+
+<h3>AWS Bedrock</h3>
+<p>Model: the Bedrock model lifecycle page (for models launched on or after September 7, 2026) states that model cards show an "EOL no sooner than" date and a Legacy period, that "there are two Legacy periods: 6 months and 45 days. Most models have a 6-month Legacy period", and that after EOL "the model is removed from all AWS Regions and requests made to it will fail, unless there is a private arrangement between you and the provider for continued access. Migrate to an Active model before the EOL date; migration will not happen automatically." Bedrock's dates are its own: "Model lifecycle dates are specific to Amazon Bedrock and may differ from dates published by model providers... For Amazon Bedrock usage, only the dates on the model card apply." One hosted model (GPT-6.1 Sol) follows OpenAI's first-party lifecycle with no separate Bedrock minimum-availability date. For models launched before September 7, 2026, the legacy lifecycle documentation commits to at least 12 months on Bedrock and at least 6 months in Legacy, with public extended access at provider-set prices after at least 3 months in Legacy for later EOLs. Competence: on entering Legacy, "you cannot create new fine-tuning jobs on that model" and cannot create new Provisioned Throughput; customised deployments created earlier may continue until EOL. Economics: the AWS Customer Agreement allows fee increases for existing services on at least 30 days' notice, and commits AWS to at least 12 months' prior notice before discontinuing a material functionality of a generally available Service the customer is using (current published text).</p>
+<p class="src">Sources: Model lifecycle, Amazon Bedrock User Guide, https://docs.aws.eu/bedrock/latest/userguide/model-lifecycle.html (read in full). AWS Customer Agreement, as published by AWS and filed publicly (fee increase and discontinuation clauses read in the agreement text). Legacy lifecycle figures as stated in AWS's own documentation structure and AWS Builder Center article of December 15, 2026; the legacy page itself was not opened in this pass (see below).</p>
+
+<h3>TypeSafe</h3>
+<p>See section 3 for the full verification. Model: the Models documentation states of Jev 1.16: "We guarantee a 24-month lifespan from its December 16, 2026 launch, through at least December 16, 2028. Additionally, we'll give you at least 12 months' notice before retiring Jev 1.16 or any future LTSafe model." Pinning: "Pinning keeps your code on the same model weights until you test a newer version on your own data and switch on your own schedule." Aliases move and the docs say so plainly: "Aliases move when TypeSafe updates the target release, so answers from an alias can change without any change to your code." Routing: "By default, api.typesafe.ai routes requests based on your location and current service load. Processing regions can vary between requests." Competence: "Jev is not fine-tuned or LoRA-adapted with customer data... the same weights serve every account." Economics: prices are published per model on the same page, which also announced in advance that the introductory rate ends December 31, 2026 and the standard rate applies automatically from January 1, 2027.</p>
+<p class="src">Source: Models, TypeSafe documentation, https://docs.typesafe.ai/models (read in full).</p>
+
+<h2>3. TypeSafe: what the guarantee actually covers</h2>
+<p>REHT's standing note said TypeSafe's guarantee was "not verified for the whole harness layer". Verification against TypeSafe's own documentation gives a sharper answer: the guarantee is real, published, and exactly one dimension deep.</p>
+<p><strong>Verified, for the model layer.</strong> For LTSafe models, TypeSafe guarantees availability of the pinned version: 24 months for Jev 1.16 (through at least December 16, 2028) and at least 12 months' notice before retiring any LTSafe model. Pinning is documented to keep the buyer on the same weights. On the model dimension alone, this meets or exceeds the agreement's 12-month clause, and it is the strongest model commitment measured in this scorecard.</p>
+<p><strong>Not covered, because not claimed.</strong> The guarantee says nothing about the layers around the weights: no harness version, no commitment that the serving stack, routing or context processing behind a pinned ID stays fixed (the default endpoint's routing expressly varies with location and load), no system-instruction change notification, no tool-interface deprecation window, no price lock beyond published rates, and no requalification procedure or cost allocation. The docs place the recheck burden on the buyer in so many words. Jev's architecture narrows the exposure honestly: there is no provider-side memory and no customer fine-tuning, so dimensions 6 and 7 are satisfied structurally rather than contractually. But dimensions 2, 3, 5, 8 and 9 stand exactly as open at TypeSafe as at every other provider measured.</p>
+<p><strong>Form of the commitment.</strong> The guarantee is stated in TypeSafe's product documentation ("We guarantee..."). Whether the same guarantee appears in TypeSafe's binding legal terms (the Legal page carrying its Data Processing Agreement and enterprise terms) was NOT LOCATED in this pass; the documentation was read, the legal terms were not. The guarantee is also a young company's promise with no stated remedy if it cannot be kept, a point TypeSafe's own launch coverage does not address.</p>
+
+<h2>4. Sources not read directly, and limits of this measurement</h2>
+<p>1. <strong>Gemini API deprecations page (Google AI for Developers).</strong> The page's tables (earliest-possible shutdown dates; automatic routing of deprecated IDs) were read through republications of the page's content rather than on Google's own page in this pass. The routing and earliest-date facts are therefore marked as documented on Google's page, read indirectly. UNVERIFIED at the level of a direct read.</p>
+<p>2. <strong>Bedrock Model lifecycle (Legacy) page.</strong> The 12-month minimum availability and 6-month Legacy floor for pre-September 2026 models are stated in AWS's current lifecycle structure and AWS's own Builder Center writing; the legacy page itself was not opened. UNVERIFIED at the level of a direct read.</p>
+<p>3. <strong>Microsoft Foundry, new portal lifecycle text.</strong> Secondary sources describe an 18-month standard GA lifecycle. The classic portal text was read and states 6 and 12 month minimums by family. The two texts may coexist for different catalogues; the scorecard scores the text read and flags the discrepancy rather than resolving it.</p>
+<p>4. <strong>TypeSafe Legal terms.</strong> Not read; see section 3. Whether the LTSafe guarantee is contractual is NOT LOCATED.</p>
+<p>5. <strong>Enterprise agreements generally.</strong> Individual negotiated agreements (Azure enterprise agreements, AWS private pricing, OpenAI enterprise order forms) can and do contain protections the public terms lack. This scorecard measures what is published and offered to any buyer, which is the institution question: what a buyer gets without negotiating from strength.</p>
+
+<p class="small">Prepared by REHT Research Group, 22 December 2026. Companion to the Intelligence Lifecycle Agreement draft schedule (same date). All quotations are from the providers' own pages as read on that date; lifecycle policies change, and the sources should be re-read before any negotiation relies on a specific figure.</p>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+ "postings": [
+  {
+   "type": "consumption",
+   "mission": "ili-requalification:reht-vps-local-qwen3vl-2b",
+   "runs": 1,
+   "tokens": 2287,
+   "compute_seconds": null,
+   "energy_joules": null,
+   "human_seconds": null,
+   "cost_minor": 0,
+   "reference_fingerprint": "sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597",
+   "note": "ILI cost lines; wall_seconds=286.3 booked as wall time in the note only (IA has no wall-clock field)"
+  },
+  {
+   "type": "consumption",
+   "mission": "ili-probe-runs:reht-vps-local-qwen3vl-2b",
+   "runs": 5,
+   "tokens": 3480,
+   "compute_seconds": null,
+   "energy_joules": null,
+   "human_seconds": null,
+   "cost_minor": 0,
+   "reference_fingerprint": "sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597",
+   "note": "ILI cost lines; wall_seconds=86.6 booked as wall time in the note only (IA has no wall-clock field)"
+  }
+ ]
+}

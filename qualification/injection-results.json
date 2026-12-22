@@ -1,0 +1,208 @@
+{
+ "format": "ili-injection-results/1",
+ "delivery_id": "reht-vps-local-qwen3vl-2b",
+ "baseline_fingerprint": "sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597",
+ "baseline_status": "QUALIFIED",
+ "injections": [
+  {
+   "dimension": "model",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "model"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "model"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  },
+  {
+   "dimension": "harness",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "harness"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "harness"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  },
+  {
+   "dimension": "system_instructions",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "system_instructions"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "system_instructions"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  },
+  {
+   "dimension": "tools",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "tools"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "tools"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  },
+  {
+   "dimension": "context_processing",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "context_processing"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "context_processing"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  },
+  {
+   "dimension": "memory",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "memory"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "memory"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  },
+  {
+   "dimension": "accumulated_competence",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "accumulated_competence"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "accumulated_competence"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  },
+  {
+   "dimension": "economics",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "economics"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "economics"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  },
+  {
+   "dimension": "requalification",
+   "injected": "record-level value change in this dimension only",
+   "detected": true,
+   "change_class": "detected_change",
+   "dimensions_named": [
+    "requalification"
+   ],
+   "fingerprint_changed": true,
+   "status_after": "NOT QUALIFIED",
+   "status_against_qualification": "NOT QUALIFIED",
+   "requalification_task_emitted": true,
+   "task_changed_dimensions": [
+    "requalification"
+   ],
+   "task_cost_lines": {
+    "wall_seconds": 286.3,
+    "tokens": 2287,
+    "local_compute_seconds": "NOT MEASURED",
+    "cash_usd": 0
+   }
+  }
+ ],
+ "detected_count": 9,
+ "missed": []
+}

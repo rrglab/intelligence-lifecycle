@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Du kjøper en kritisk innsatsfaktor uten spesifikasjon</title>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; color: #000; background: #fff; max-width: 780px; margin: 2em auto; padding: 0 1.2em; line-height: 1.25; font-size: 18px; }
+h1 { font-size: 1.6em; line-height: 1.15; margin-bottom: 0.3em; }
+h2 { font-size: 1.2em; line-height: 1.15; margin-top: 1.5em; }
+p, li { line-height: 1.25; }
+.lead { font-size: 1.1em; }
+.box { border: 2px solid #000; padding: 0.8em 1em; margin: 1em 0; }
+.box p { margin: 0.3em 0; }
+.small { font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<h1>Du kjøper en kritisk innsatsfaktor uten spesifikasjon</h1>
+<p class="lead">En notat til administrerende direktør om hvordan bedriften din kjøper AI i dag, og hva du bør kreve i stedet.</p>
+
+<h2>Slik kjøper du alt annet</h2>
+<p>Når bedriften kjøper stål, får du en legeringsspesifikasjon og en batchidentitet. Endrer leverandøren legeringen, er det en ny vare, og du får beskjed før den sendes. Når du kjøper kraft, er spenning og frekvens avtalt, og avvik er leverandørens problem, ikke ditt. Når du kjøper legemidler eller ingredienser til produksjon, gjelder varslingsplikt ved enhver endring i formuleringen, og ansvaret for en stille endring er regulert og tungt.</p>
+<p>Felles for alle tre: du kvalifiserer en vare, og varen du kvalifiserte er varen du får, i hele avtaleperioden. Endringer varsles, dokumenteres og prises før de skjer. Det er ikke byråkrati. Det er slik en kjøper beskytter produksjonen sin mot at innsatsfaktoren beveger seg underveis.</p>
+
+<h2>Slik kjøper du AI</h2>
+<p>AI er i ferd med å bli en like kritisk innsatsfaktor, men den kjøpes på helt andre vilkår. Det du faktisk kjøper er ikke bare en modell. Det er en leveranse: modellen, programvaren rundt den, leverandørens egne instruksjoner til systemet, verktøyhåndteringen, kontekstbehandlingen og filtrene. Av disse lagene er det i dag bare ett som er bundet i det hele tatt, nemlig modellversjonen, og selv den er bundet svakere enn de fleste tror.</p>
+<p><strong>Modellen kan forsvinne på kort varsel.</strong> Anthropic, en av de to største leverandørene, forplikter seg til minst 60 dagers varsel før en modell tas ut av bruk. OpenAI gir minst seks måneder for sine standardmodeller, men bare om lag to uker for forhåndsversjoner, og begge kan korte ned fristen av sikkerhetsgrunner. Hos Google finnes det ingen minste varselfrist for modellene i det hele tatt; datoene som publiseres er tidligst mulige dato, ikke lovede datoer.</p>
+<p><strong>Modellen kan byttes ut under samme navn.</strong> Hos Microsoft er standardløpet ved utløp at distribusjonen din oppgraderes automatisk til en erstatningsmodell Microsoft velger, under samme distribusjonsnavn. Hos Google er utgåtte modellnavn i dokumenterte tilfeller blitt rutet videre til en annen modell, slik at navnet du festet produksjonen til slutter å bety modellen du testet, mens endepunktet fortsetter å svare.</p>
+<p><strong>Det du har bygget opp, kan forsvinne med modellen.</strong> Hos OpenAI følger finjusterte modeller basismodellens avviklingsdato, og selve finjusteringstjenesten ble lagt ned 15. desember 2026. Vektene kan ikke eksporteres. Kompetansen bedriften har bygget inn i leveransen, dør med den, uten noen form for tapsoppgjør.</p>
+<p><strong>Prisen kan endres underveis.</strong> OpenAIs publiserte priser kan endres med 14 dagers varsel. Anthropic kan endre sine med 30 dagers varsel, eller fra det øyeblikket du mottar meldingen, avhengig av hva som kommer først. Ingen av de målte leverandørene binder pris eller kapasitet for en avtaleperiode i standardvilkårene.</p>
+<p><strong>Resten av leveransen er helt ubundet.</strong> Ingen av de seks leverandørene vi har målt forplikter seg til å varsle endringer i egne systeminstruksjoner, til å versjonere maskineriet rundt modellen, til å dokumentere endringer i kontekstbehandling, til å la deg eksportere det systemet husker om dere, eller til å betale noe av kostnaden når en endring tvinger deg til å teste alt på nytt. Den kostnaden, rekvalifiseringen, ligger i dag i sin helhet hos kjøperen, hver gang, uten at den er priset inn noe sted.</p>
+
+<h2>Hva du bør kreve</h2>
+<p>Kravene er de samme som du allerede stiller til stål, kraft og legemidler, oversatt til denne innsatsfaktoren. Vi har formulert dem som et ferdig avtaletillegg, Intelligence Lifecycle Agreement, med en løpetid på tolv måneder:</p>
+<p><strong>Festet leveranse.</strong> Modellen og maskineriet rundt den identifiseres ved oppstart, med et fingeravtrykk og en atferdsbaseline. Det som er festet, er det som leveres, i hele perioden.</p>
+<p><strong>Ingen stille endringer.</strong> Enhver vesentlig endring, i et hvilket som helst lag, varsles på forhånd med en maskinlesbar endringsmelding. En endring leverandøren ikke varslet, er et kontraktsbrudd med navngitte virkemidler, ikke en overraskelse du må absorbere.</p>
+<p><strong>Det akkumulerte er ditt.</strong> Minne og tilpasninger skal kunne eksporteres i brukbar form. Kan de ikke det, skal leverandøren levere en skriftlig tapsbeskrivelse før endringen skjer, ikke etterpå.</p>
+<p><strong>Pris og kapasitet står fast i perioden.</strong> Som i enhver annen innkjøpsavtale med løpetid.</p>
+<p><strong>Rekvalifisering er en avtalt prosedyre med en avtalt kostnadsfordeling.</strong> Når leveransen endres vesentlig, faller den tilbake til ikke kvalifisert inntil den er testet på nytt, og hvem som betaler for det, avhenger av hvem som endret den.</p>
+
+<h2>Hvor langt unna er markedet</h2>
+<div class="box">
+<p>Vi har målt seks leverandører mot disse kravene, dimensjon for dimensjon, utelukkende fra leverandørenes egne publiserte vilkår og livssyklusdokumenter: OpenAI, Anthropic, Google, Microsoft, AWS og TypeSafe.</p>
+<p><strong>Ingen tilbyr vilkårene.</strong> Av ni dimensjoner er det nøyaktig én som noen tilbyr på eller over det nivået avtalen krever: modelldimensjonen hos TypeSafe, som garanterer 24 måneders levetid og minst 12 måneders varsel for sin merkede modelllinje. Selv den garantien dekker bare modellvektene. Maskineriet rundt, instruksjonene, prisen og rekvalifiseringen står ubundet også der.</p>
+<p>Avstanden er altså ikke en forhandlingsdetalj. Den er hele institusjonen som mangler.</p>
+</div>
+
+<p>Dette er ikke et argument mot å kjøpe AI. Det er et argument for å kjøpe den som det den er: en kritisk innsatsfaktor i produksjonen din. Bransjen er ung, og kjøpersiden har ennå ikke bygget institusjonene sine. De bygges av de første kjøperne som stiller kravene skriftlig. Inntil da er regelen enkel: det som ikke er festet i avtalen, kan endres underveis, og kostnaden ved endringen er din.</p>
+
+<p class="small">Utarbeidet av REHT Research Group, 22. desember 2026. Alle faktapåstander om leverandører er hentet fra leverandørenes egne publiserte dokumenter og er dokumentert i det tilhørende måledokumentet (Provider Scorecard, samme dato). Avtaletillegget Intelligence Lifecycle Agreement er et utkast til diskusjon, merket EXPERIMENTAL, og er ikke juridisk rådgivning.</p>
+
+</body>
+</html>

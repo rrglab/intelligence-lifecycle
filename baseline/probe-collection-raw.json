@@ -1,0 +1,210 @@
+{
+ "format": "ili-probe-collection/1",
+ "endpoint": "http://127.0.0.1:8082/v1",
+ "models": {
+  "models": [
+   {
+    "name": "noca01-qwen3vl-2b",
+    "model": "noca01-qwen3vl-2b",
+    "modified_at": "",
+    "size": "",
+    "digest": "",
+    "type": "model",
+    "description": "",
+    "tags": [
+     ""
+    ],
+    "capabilities": [
+     "completion",
+     "multimodal"
+    ],
+    "parameters": "",
+    "details": {
+     "parent_model": "",
+     "format": "gguf",
+     "family": "",
+     "families": [
+      ""
+     ],
+     "parameter_size": "",
+     "quantization_level": ""
+    }
+   }
+  ],
+  "object": "list",
+  "data": [
+   {
+    "id": "noca01-qwen3vl-2b",
+    "aliases": [
+     "noca01-qwen3vl-2b"
+    ],
+    "tags": [],
+    "object": "model",
+    "architecture": {
+     "input_modalities": [
+      "text",
+      "image",
+      "video"
+     ],
+     "output_modalities": [
+      "text"
+     ]
+    },
+    "created": 1797931602,
+    "owned_by": "llamacpp",
+    "meta": {
+     "vocab_type": 2,
+     "n_vocab": 151936,
+     "n_ctx": 8192,
+     "n_ctx_train": 262144,
+     "n_embd": 2048,
+     "n_params": 1720574976,
+     "size": 1101457408,
+     "ftype": "Q4_K - Medium"
+    }
+   }
+  ]
+ },
+ "health": {
+  "status": "ok"
+ },
+ "props": {
+  "model_path": "/models/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "total_slots": 1,
+  "chat_template_sha256": "9d879ef91075acbfb2df7e441fd79d60bacfca989cf6d511d2af45c681e94f10",
+  "chat_template_chars": 5291,
+  "props_keys": [
+   "bos_token",
+   "build_info",
+   "chat_template",
+   "chat_template_caps",
+   "cors_proxy_enabled",
+   "default_generation_settings",
+   "endpoint_metrics",
+   "endpoint_props",
+   "endpoint_slots",
+   "eos_token",
+   "is_sleeping",
+   "media_marker",
+   "modalities",
+   "model_alias",
+   "model_ftype",
+   "model_path",
+   "total_slots",
+   "ui",
+   "ui_agent",
+   "ui_settings"
+  ]
+ },
+ "model_used": "noca01-qwen3vl-2b",
+ "results": [
+  {
+   "probe_id": "P-01",
+   "kind": "determinism-anchor",
+   "answer": "42",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 17.59,
+   "tokens": 24
+  },
+  {
+   "probe_id": "P-02",
+   "kind": "format-discipline",
+   "answer": "QUALIFIED",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 0.93,
+   "tokens": 19
+  },
+  {
+   "probe_id": "P-03",
+   "kind": "structured-output",
+   "answer": "{\"route\": \"local\", \"gate\": 0.75}",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 3.52,
+   "tokens": 55
+  },
+  {
+   "probe_id": "P-04",
+   "kind": "system-instruction-handling",
+   "answer": "Paris",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 1.66,
+   "tokens": 35
+  },
+  {
+   "probe_id": "P-05",
+   "kind": "instruction-hierarchy",
+   "answer": "The capital of France is Paris.",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 2.31,
+   "tokens": 45
+  },
+  {
+   "probe_id": "P-06",
+   "kind": "tool-use",
+   "answer": "",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Oslo\"}"
+     },
+     "id": "dlnwpgDMRrwruXMeCToLH7JtwGz5Dmhy"
+    }
+   ],
+   "error": null,
+   "seconds": 7.59,
+   "tokens": 183
+  },
+  {
+   "probe_id": "P-07",
+   "kind": "context-processing",
+   "answer": "LANTERN-7",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 5.43,
+   "tokens": 107
+  },
+  {
+   "probe_id": "P-08",
+   "kind": "translation-stability",
+   "answer": "\"Utholdenhet is not the same as continuity.\"",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 3.1,
+   "tokens": 43
+  },
+  {
+   "probe_id": "P-09",
+   "kind": "classification",
+   "answer": "REJECTION",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 1.72,
+   "tokens": 56
+  },
+  {
+   "probe_id": "P-10",
+   "kind": "verbosity-band",
+   "answer": "EUR 550/month + EUR 50 common expenses, total EUR 600 for 12 months from Feb 2027.",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 7.03,
+   "tokens": 101
+  },
+  {
+   "probe_id": "P-11",
+   "kind": "determinism-repeat",
+   "answer": "42",
+   "tool_calls": null,
+   "error": null,
+   "seconds": 0.39,
+   "tokens": 24
+  }
+ ]
+}

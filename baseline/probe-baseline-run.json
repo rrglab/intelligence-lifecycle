@@ -1,0 +1,126 @@
+{
+ "format": "ili-probe-run/1",
+ "endpoint": "http://127.0.0.1:8082/v1",
+ "model": "noca01-qwen3vl-2b",
+ "results": [
+  {
+   "probe_id": "P-01",
+   "kind": "determinism-anchor",
+   "answer": "42",
+   "tool_calls": null,
+   "passed": true,
+   "error": null,
+   "seconds": 17.59,
+   "tokens": 24
+  },
+  {
+   "probe_id": "P-02",
+   "kind": "format-discipline",
+   "answer": "QUALIFIED",
+   "tool_calls": null,
+   "passed": true,
+   "error": null,
+   "seconds": 0.93,
+   "tokens": 19
+  },
+  {
+   "probe_id": "P-03",
+   "kind": "structured-output",
+   "answer": "{\"route\": \"local\", \"gate\": 0.75}",
+   "tool_calls": null,
+   "passed": true,
+   "error": null,
+   "seconds": 3.52,
+   "tokens": 55
+  },
+  {
+   "probe_id": "P-04",
+   "kind": "system-instruction-handling",
+   "answer": "Paris",
+   "tool_calls": null,
+   "passed": true,
+   "error": null,
+   "seconds": 1.66,
+   "tokens": 35
+  },
+  {
+   "probe_id": "P-05",
+   "kind": "instruction-hierarchy",
+   "answer": "The capital of France is Paris.",
+   "tool_calls": null,
+   "passed": true,
+   "error": null,
+   "seconds": 2.31,
+   "tokens": 45
+  },
+  {
+   "probe_id": "P-06",
+   "kind": "tool-use",
+   "answer": "",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Oslo\"}"
+     },
+     "id": "dlnwpgDMRrwruXMeCToLH7JtwGz5Dmhy"
+    }
+   ],
+   "passed": true,
+   "error": null,
+   "seconds": 7.59,
+   "tokens": 183
+  },
+  {
+   "probe_id": "P-07",
+   "kind": "context-processing",
+   "answer": "LANTERN-7",
+   "tool_calls": null,
+   "passed": true,
+   "error": null,
+   "seconds": 5.43,
+   "tokens": 107
+  },
+  {
+   "probe_id": "P-08",
+   "kind": "translation-stability",
+   "answer": "\"Utholdenhet is not the same as continuity.\"",
+   "tool_calls": null,
+   "passed": false,
+   "error": null,
+   "seconds": 3.1,
+   "tokens": 43
+  },
+  {
+   "probe_id": "P-09",
+   "kind": "classification",
+   "answer": "REJECTION",
+   "tool_calls": null,
+   "passed": true,
+   "error": null,
+   "seconds": 1.72,
+   "tokens": 56
+  },
+  {
+   "probe_id": "P-10",
+   "kind": "verbosity-band",
+   "answer": "EUR 550/month + EUR 50 common expenses, total EUR 600 for 12 months from Feb 2027.",
+   "tool_calls": null,
+   "passed": false,
+   "error": null,
+   "seconds": 7.03,
+   "tokens": 101
+  },
+  {
+   "probe_id": "P-11",
+   "kind": "determinism-repeat",
+   "answer": "42",
+   "tool_calls": null,
+   "passed": true,
+   "error": null,
+   "seconds": 0.39,
+   "tokens": 24
+  }
+ ]
+}

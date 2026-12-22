@@ -1,0 +1,31 @@
+{
+ "format": "ili-requalification-task/1",
+ "delivery_id": "reht-vps-local-qwen3vl-2b",
+ "recorded_at": "2026-12-22",
+ "trigger": "detected_change on ['economics']; fingerprint sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597 -> sha256:c77bbbd8dddc2119b5d0fd07dce58d072b522b888ddbd91eb201ecde781f2df9",
+ "changed_dimensions": [
+  "economics"
+ ],
+ "battery_to_rerun": {
+  "battery": "jevrouter-battery",
+  "version": "v1"
+ },
+ "ia_booking": {
+  "account": "Consumed",
+  "item": "requalification of delivery reht-vps-local-qwen3vl-2b",
+  "cost_basis": {
+   "wall_seconds": 286.3,
+   "tokens": 2287,
+   "cash_usd": 0
+  },
+  "cost_lines": {
+   "wall_seconds": 286.3,
+   "tokens": 2287,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  "reference_fingerprint": "sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597",
+  "value_booked": 0,
+  "note": "Requalification is consumed intelligence. It restores a qualification; it produces no new value and none is booked."
+ }
+}

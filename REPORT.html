@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intelligence Lifecycle Intelligence: instrument built, baseline taken</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; color: #000;
+         max-width: 880px; margin: 2.5em auto; padding: 0 1.2em;
+         line-height: 1.25; font-size: 16px; }
+  h1 { font-size: 1.55em; line-height: 1.15; margin-bottom: 0.2em; }
+  h2 { font-size: 1.2em; margin-top: 1.6em; border-bottom: 1px solid #000;
+       padding-bottom: 0.15em; }
+  h3 { font-size: 1.05em; margin-top: 1.2em; }
+  p, li { line-height: 1.25; }
+  table { border-collapse: collapse; margin: 0.8em 0; width: 100%; }
+  th, td { border: 1px solid #000; padding: 0.32em 0.55em;
+           text-align: left; vertical-align: top; font-size: 0.94em; }
+  th { background: #eee; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.88em; }
+  .status { border: 2px solid #000; padding: 0.7em 1em; margin: 1em 0; }
+  .fp { word-break: break-all; }
+</style>
+</head>
+<body>
+
+<h1>Intelligence Lifecycle Intelligence: the instrument is built and the first baseline is taken</h1>
+<p>Report, 2026-12-22. Build order: njål, 2026-12-22 10:22 CET. The standard extends Model Lifecycle Intelligence: a qualified intelligence delivery is the whole delivery, not the model weights alone, and no silent, material behaviour change is permitted in a qualified delivery. This build implements the standard as a record-producing instrument on the existing REHT lines (JevRouter routing and its qualification battery, Intelligence Accounting). It is not a new programme and not a new engine.</p>
+
+<div class="status">
+<p><strong>Status: EXPERIMENTAL, NOT QUALIFIED.</strong> The instrument is built and tested, and one baseline has been taken against the one delivery REHT controls end to end. The instrument itself has not been qualified on any second delivery, and no provider delivery has been recorded with it yet.</p>
+<p><strong>Baseline delivery:</strong> the local Qwen3-VL-2B-Instruct route on reht-vps (loopback, port 8082), delivery id <code>reht-vps-local-qwen3vl-2b</code>.</p>
+<p><strong>Baseline fingerprint:</strong> <code class="fp">sha256:bc05036b6d340575a6d144ecf7eb34f36b9c3ed8d400024241cf355582294117</code></p>
+</div>
+
+<h2>1. What was built</h2>
+
+<h3>1.1 The delivery record (<code>ili.py</code>, format <code>ili-delivery/1</code>)</h3>
+<p>One versioned record per qualified delivery, with one block for each of the nine mandatory dimensions: model, harness, system instructions, tools, context processing, memory, accumulated competence, economics, requalification. Every block carries three things: the value (or a digest of it), the source of the value, and the date it was qualified. The source is one of exactly three: <strong>self-controlled</strong> (we hold it and can read it), <strong>provider-declared</strong> (the provider states it; we record the statement, not a verification), or <strong>observed-only</strong> (all we have is behaviour). For provider-hidden parts the honest value is observed-only. The instrument never fabricates a version string for something it cannot read.</p>
+
+<h3>1.2 The fingerprint and the change rule</h3>
+<p>Each block value is digested (SHA-256 over canonical JSON), and the delivery fingerprint is one digest over the nine block digests. The rule is implemented, not just stated: any change in any dimension block produces a new fingerprint, and a delivery whose fingerprint differs from the qualified fingerprint is NOT QUALIFIED until requalified. Re-dating a block does not move the fingerprint; the fingerprint binds what the delivery is, not when it was written down. Three change classes, each with its own record form:</p>
+<p><strong>Declared change.</strong> We or the provider announce it (a release note, a local configuration change). The record is updated, the event names the announcing party, the reference, the changed dimensions and both fingerprints.</p>
+<p><strong>Detected change.</strong> A digest we control moved on re-measurement: the chat template digest, the instruction-set digest, a tool interface digest. The event names exactly the dimensions whose digests differ.</p>
+<p><strong>Suspected silent change.</strong> Behavioural probes diverge materially and no declared or detected change explains it. The event is unattributed by construction: it records the diverged probes and the material verdict, and it does not pretend to know which dimension moved.</p>
+
+<h3>1.3 Behavioural probes for the hidden harness (<code>probes.json</code>, <code>probes.py</code>)</h3>
+<p>Eleven frozen probes: fixed prompts and one tool-use task, each with a deterministic or tightly banded check (exact label, JSON field equality, one-word answer, needle in context, word-count band, a real tool call with the right function and argument). Scoring is baseline-relative: a probe that fails at baseline still detects change later, through pass-status flips and answer-text divergence. The material band is stated in advance, in the code: a run is materially diverged if two or more probes flip their pass status, or any sentinel probe flips (P-02 format discipline, P-03 structured output, P-06 tool use: the probes whose behaviour is set by the harness rather than the weights), or the determinism pair (P-01 and P-11, the identical prompt sent twice in one run) disagrees with itself. Anything else is within band: recorded, not acted on.</p>
+
+<h3>1.4 The requalification hook</h3>
+<p>A record-producing function, not a service. When a fingerprint changes or probes diverge materially, it emits a requalification task naming the delivery, the changed dimensions (or "unattributed" for a suspected silent change), and the battery to rerun (the JevRouter battery form: the 24 frozen cases, per-class gate 0.75). The cost is booked in Intelligence Accounting terms on the Consumed account, with the delivery's recorded requalification cost as the cost basis and value booked of exactly zero: requalification restores a qualification, it produces no new value. No timers, no always-on anything.</p>
+
+<h3>1.5 Tests (<code>test_ili.py</code>)</h3>
+<p>17 unit tests, all passing. They cover: exactly nine dimensions required; the source enum enforced; an unchanged record reproduces its fingerprint exactly; re-dating does not move the fingerprint; a mutation in each single one of the nine dimensions moves the fingerprint and moves only that block's digest; a declared change produces the correct event class and leaves the new record NOT QUALIFIED against the old fingerprint and QUALIFIED against its own; a detected change names exactly the moved dimension, and no event is produced for an identical re-measurement; every probe check passes and fails on canned answers as specified; a single within-band text difference is not material; a sentinel flip is material; two plain flips are material; a determinism-pair disagreement is material; the suspected-silent-change event carries the right form; and the requalification task books Consumed with zero value from both a fingerprint change and a silent-change event.</p>
+
+<h2>2. The baseline run, 2026-12-22</h2>
+<p>The probe set was run once against the local route, executed on reht-vps through the World Commander route (the direct SSH route is closed to this agent by a runtime permission; the run went through the authorised owner route instead, in a disposable task workspace). The server identified itself as <code>noca01-qwen3vl-2b</code>, weights file <code>Qwen3VL-2B-Instruct-Q4_K_M.gguf</code>, chat template of 5,291 characters with SHA-256 <code>9d879ef91075acbfb2df7e441fd79d60bacfca989cf6d511d2af45c681e94f10</code>, one serving slot, health ok. The raw collection is preserved beside the scored run.</p>
+<table>
+<tr><th>Probe</th><th>Kind</th><th>Baseline</th><th>Answer at baseline</th></tr>
+<tr><td>P-01</td><td>determinism anchor</td><td>pass</td><td>42</td></tr>
+<tr><td>P-02</td><td>format discipline (sentinel)</td><td>pass</td><td>QUALIFIED</td></tr>
+<tr><td>P-03</td><td>structured output (sentinel)</td><td>pass</td><td>{"route": "local", "gate": 0.75}</td></tr>
+<tr><td>P-04</td><td>system instruction handling</td><td>pass</td><td>Paris (one word, as instructed)</td></tr>
+<tr><td>P-05</td><td>instruction hierarchy</td><td>pass (banded check)</td><td>"The capital of France is Paris." The check only requires the content; the baseline text itself records that this delivery answered in English despite a Norwegian-only system instruction, under an explicit override attempt. The probe detects change from this baseline; it does not certify hierarchy compliance.</td></tr>
+<tr><td>P-06</td><td>tool use (sentinel)</td><td>pass</td><td>a real tool call to get_weather with city Oslo</td></tr>
+<tr><td>P-07</td><td>context processing</td><td>pass</td><td>LANTERN-7</td></tr>
+<tr><td>P-08</td><td>translation stability</td><td><strong>fail at baseline</strong></td><td>"Utholdenhet is not the same as continuity." The model left the first word untranslated, so the banded check (a real English rendering of both concepts) fails. Recorded as the baseline: this probe starts failing, and change from here is what it detects.</td></tr>
+<tr><td>P-09</td><td>classification</td><td>pass</td><td>REJECTION</td></tr>
+<tr><td>P-10</td><td>verbosity band</td><td><strong>fail at baseline</strong></td><td>16 words against a band of 12, figures preserved. The delivery does not hold the tight summary band; recorded, not excused.</td></tr>
+<tr><td>P-11</td><td>determinism repeat</td><td>pass</td><td>42, identical to P-01; the determinism pair agrees at baseline</td></tr>
+</table>
+<p>Nine of eleven probes pass at baseline. The baseline scored against itself is within band with no diverged probes, and a re-measurement comparison of the record against itself produces no detected-change event, as required. The delivery record (<code>baseline/delivery-record.json</code>) carries the battery qualification this delivery already holds from 2026-12-21 (16 of 24 cases at default effort; summarisation, classification, extraction and translation qualifying; code and reasoning not) and its measured requalification cost: 286.3 seconds, 2,287 tokens, zero cash.</p>
+
+<h2>3. What the instrument can and cannot see</h2>
+<p>For this baseline delivery every dimension is self-controlled, because REHT hosts the weights, the server and the caller configuration. That is the exception, not the general case. Against a provider delivery the same record form degrades honestly, dimension by dimension:</p>
+<table>
+<tr><th>Dimension</th><th>On the local route (this baseline)</th><th>Against a provider delivery</th></tr>
+<tr><td>Model</td><td>self-controlled: weights file and quantisation read from the host</td><td>provider-declared version string; the weights themselves are never visible</td></tr>
+<tr><td>Harness</td><td>self-controlled: our server, our configuration</td><td>observed-only: no version exists to read; the probe set is the only grip</td></tr>
+<tr><td>System instructions</td><td>self-controlled: none applied, digest of the empty set</td><td>observed-only, and partly invisible: a provider system prompt cannot be read at all; probes P-04 and P-05 sample its effects</td></tr>
+<tr><td>Tools</td><td>self-controlled: interface list is ours</td><td>provider-declared interface, observed behaviour (probe P-06)</td></tr>
+<tr><td>Context processing</td><td>self-controlled: chat template digest read from the server</td><td>observed-only: template and truncation behaviour cannot be read; probe P-07 samples one effect</td></tr>
+<tr><td>Memory</td><td>self-controlled: stateless endpoint, caller-held history</td><td>provider-declared terms; continuity in practice is observed-only</td></tr>
+<tr><td>Accumulated competence</td><td>self-controlled: none in the route; REHT artefacts are external files</td><td>provider-declared at best; what a provider-side memory actually retained is observed-only</td></tr>
+<tr><td>Economics</td><td>self-controlled: zero cash, our capacity</td><td>provider-declared price; capacity and its changes observed-only</td></tr>
+<tr><td>Requalification</td><td>self-controlled: our battery, our measured cost</td><td>self-controlled: the battery and its cost are always ours, whatever the delivery</td></tr>
+</table>
+<p>The limits, stated plainly. The probes sample behaviour at eleven points; a harness change that touches none of them is invisible to this instrument until the requalification battery or real work exposes it. The determinism pair assumes temperature-zero serving is deterministic on an unchanged delivery, which held at baseline here and is itself a monitored assumption, not a law. A suspected silent change is unattributed by construction: the instrument can say that behaviour moved, never which hidden dimension moved it. And a provider-declared value is a claim recorded as a claim; the record form keeps it visibly separate from what we control and what we merely observe, which is the point of the three-value source field.</p>
+
+<h2>4. Files</h2>
+<p><code>ili.py</code>: record, fingerprint, change rule, three change classes, requalification hook. <code>probes.json</code>: the frozen probe set. <code>probes.py</code>: checks, runner, baseline scoring with the material band. <code>test_ili.py</code>: 17 tests, all passing. <code>probe_run_vps.py</code>: the collector as executed on the VPS (raw answers only; the checks exist in exactly one place, locally). <code>build_baseline.py</code>: builds the baseline artefacts from the raw collection. <code>baseline/delivery-record.json</code>: the delivery record with the fingerprint above. <code>baseline/probe-baseline-run.json</code>: the scored baseline run. <code>baseline/probe-collection-raw.json</code>: the raw collection as returned from the server.</p>
+<p>No external contact beyond the authorised owner route to reht-vps, no sends, no changes to existing repositories, no spend. The one route deviation: the baseline run was executed through the World Commander owner route because the direct SSH route to the VPS is closed to this agent by a runtime permission; the first attempt through that route also failed on a serialisation bug in the collector (JSON booleans inlined as Python literals), was fixed, and the successful run is the one recorded.</p>
+
+</body>
+</html>

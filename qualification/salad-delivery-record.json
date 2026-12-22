@@ -1,0 +1,126 @@
+{
+ "format": "ili-delivery/1",
+ "delivery_id": "salad-ai-gateway-qwen3.5-9b",
+ "dimensions": {
+  "model": {
+   "value": {
+    "identity": "qwen3.5-9b (delivery target model for the probe distribution)",
+    "served_model_id": "qwen3.5-9b",
+    "listed_by": "GET https://ai.salad.cloud/v1/models with the organization AI Gateway key, 2026-12-22, HTTP 200",
+    "catalogue_also_listed": [
+     "qwen3.6-35b-a3b",
+     "qwen3.6-27b",
+     "qwen3.5-35b-a3b"
+    ],
+    "weights": "open-weight Qwen3.5 9B served by SaladCloud; exact build/quantisation not exposed by the gateway",
+    "lifetime": "no provider lifetime term located; service is in beta (docs.salad.com, updated 2026-12-02)"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "5fb68dd5c4701a1f723f7ff55b35c984c59496902049e1447c392eafea7f4158"
+  },
+  "harness": {
+   "value": {
+    "server_endpoint": "https://ai.salad.cloud/v1",
+    "server_surface": "OpenAI-compatible; POST /v1/chat/completions; GET /v1/models answered 200 on 2026-12-22",
+    "serving_stack": "not exposed; SaladCloud distributed GPU network, internals not observable",
+    "server_version": "not exposed by the endpoint",
+    "orchestration": "provider-side; not observable"
+   },
+   "source": "observed-only",
+   "qualified_at": "2026-12-22",
+   "digest": "345414f45464f2fdaa627777519cdbad8b853db3e3b6f06bf14101b0a6bb1e71"
+  },
+  "system_instructions": {
+   "value": {
+    "applied_by": "caller, as the system message of each request",
+    "provider_side_instructions": "not observable; behaviour under system prompts sampled by probes P-04 and P-05 of ili-probes/1 in the baseline distribution of record",
+    "change_notification": "no provider change-notification term located"
+   },
+   "source": "observed-only",
+   "qualified_at": "2026-12-22",
+   "digest": "7fcc0d91f850aba68270d7325c74f2ff3c0c9b289e62526914a768b1eab458a7"
+  },
+  "tools": {
+   "value": {
+    "interfaces": [
+     {
+      "name": "openai-chat-completions",
+      "path": "/v1/chat/completions",
+      "tools_parameter": "exercised by probe P-06 in the baseline distribution of record"
+     }
+    ],
+    "bound_tools_in_qualified_configuration": "none"
+   },
+   "source": "observed-only",
+   "qualified_at": "2026-12-22",
+   "digest": "8ce4a8b6be4ec0fbbd41aeb09ea39d7ecd36379efa61b043ebd42cdc0c55d151"
+  },
+  "context_processing": {
+   "value": {
+    "documented_context_window_tokens": 196608,
+    "context_window_source": "docs.salad.com AI Gateway getting started, updated 2026-12-02",
+    "chat_template": "not exposed",
+    "server_side_processing": "not exposed; needle recovery observed through probe P-07 in the baseline distribution of record"
+   },
+   "source": "observed-only",
+   "qualified_at": "2026-12-22",
+   "digest": "fad8802cac576b6db17db3db778ef57db57300fd044977d41a65b860713d2a33"
+  },
+  "memory": {
+   "value": {
+    "server_side_memory": "none offered; the gateway is a stateless request/response API per Salad's documentation",
+    "portability": "full; conversation history is caller-held",
+    "continuity": "caller-held history only; nothing accumulates server-side",
+    "data_term": "Salad states user data is never used for training (salad.com data privacy, linked from docs.salad.com AI Gateway overview)"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "67c8cc7bfdeebccbd0a161018dfa1b72c23719cb2cce78d22c686a1fa04876ef"
+  },
+  "accumulated_competence": {
+   "value": {
+    "stock_in_delivery": "none; the gateway serves base open-weight models and offers no fine-tuning or stored-state product in its catalogue",
+    "transfer_terms": "not applicable; REHT competence artefacts are external files, portable independently of this delivery"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "e636d23cc25deb22ae2ba4ef103cb01a1f0954f204784d965f085dd0e21073ec"
+  },
+  "economics": {
+   "value": {
+    "pricing_model": "pay-per-token billed against the organization credit balance; a positive balance is required to admit new requests; no free tier",
+    "qwen3.5-9b_rates_usd_per_million_tokens": {
+     "input": 0.07,
+     "output": 0.23
+    },
+    "rates_source": "docs.salad.com/ai-gateway/reference/pricing, updated 2026-12-02",
+    "capacity": "no concurrency limit on pay-per-token (provider docs)",
+    "predictability": "rates published but changeable by the provider; no price-lock term located"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "dfd05260fe2b42d620d4a59dd661a8332eca8ffbfa94f93722b358656f92d623"
+  },
+  "requalification": {
+   "value": {
+    "battery": "ili-probes/1 baseline distribution, N=5 runs (probes.build_baseline_distribution)",
+    "probe_baseline": "qualification/salad-distribution.json, run 2026-12-22",
+    "baseline_state": "RUN COMPLETE: 5 runs, 55 calls, distribution of record attached",
+    "requalification_cost_lines": {
+     "wall_seconds": 222.06,
+     "tokens": 11715,
+     "local_compute_seconds": "NOT MEASURED",
+     "cash_usd": 0.002117
+    },
+    "requalification_cost_note": "Measured: 55 calls, 3610 prompt tokens and 8105 completion tokens as reported by the gateway, 222.06 wall seconds across the five probe runs. Cash is those measured tokens priced at Salad's published qwen3.5-9b rates (input USD 0.07/M, output USD 0.23/M). Provider-side compute seconds are not reported by the gateway and are NOT MEASURED."
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "9e5bfc09062de20312fe19c2f97246551dbff49d1c27c3971fb8f4b67ea6c3aa"
+  }
+ },
+ "fingerprint": "sha256:914e6a53dbaa2242827613315246bfd92d8945d0491a639f52f457fd48790ef7",
+ "supersedes_staged_fingerprint": "sha256:fff8e47e55ffb6bacaa86873a0d9c1c23dc0b631ea7aad1bb9a9d8e82a3755d1",
+ "finalised": "Staged record sha256:fff8e47e… was marked NOT RUN pending njål's spend decision; he approved the run 2026-12-22 11:11 CET and the baseline distribution was run the same day. This record is the finalised form: staging mark removed, distribution of record attached in the requalification block."
+}

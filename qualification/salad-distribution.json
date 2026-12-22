@@ -1,0 +1,150 @@
+{
+ "format": "ili-baseline-distribution-run/1",
+ "delivery_id": "salad-ai-gateway-qwen3.5-9b",
+ "n_runs": 5,
+ "distribution": {
+  "format": "ili-probe-baseline-distribution/1",
+  "n_runs": 5,
+  "per_probe": {
+   "P-01": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-02": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-03": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-04": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-05": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-06": {
+    "pass": 5,
+    "fail": 0,
+    "n": 5,
+    "modal_passed": true,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-07": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-08": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-09": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-10": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   },
+   "P-11": {
+    "pass": 0,
+    "fail": 5,
+    "n": 5,
+    "modal_passed": false,
+    "flip_rate": 0.0,
+    "stable": true
+   }
+  },
+  "determinism_pair_consistent_runs": 5,
+  "band": "material iff >=2 flips among baseline-stable probes, or any baseline-stable sentinel flip, or the determinism pair disagrees in the current run while it was consistent in every baseline run. Flips of baseline-unstable probes are recorded, never counted."
+ },
+ "false_alarm": {
+  "runs_scored": 5,
+  "material_events": 0,
+  "false_alarm_rate_in_sample": 0.0,
+  "caveat": "in-sample: a probe unstable in truth but stable across these N runs is misclassified as stable, so the out-of-sample false-alarm rate is at least this, never less on this evidence."
+ },
+ "run_cost_lines": [
+  {
+   "wall_seconds": 50.52,
+   "tokens": 2343,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  {
+   "wall_seconds": 41.39,
+   "tokens": 2343,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  {
+   "wall_seconds": 42.77,
+   "tokens": 2343,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  {
+   "wall_seconds": 43.17,
+   "tokens": 2343,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  },
+  {
+   "wall_seconds": 44.21,
+   "tokens": 2343,
+   "local_compute_seconds": "NOT MEASURED",
+   "cash_usd": 0
+  }
+ ],
+ "mechanism_note": "Nine of eleven probes (all except P-02 and P-06) returned empty content in every run, with completion_tokens exactly at the frozen probe cap of 160. A diagnostic call after the distribution (max_tokens 512, same model) shows why: the Salad gateway serves Qwen3.5-9B with a separate 'reasoning' field, and the model's reasoning trace consumes the completion budget before any content is emitted. At the frozen ili-probes/1 cap the reasoning overflows and content is empty, deterministically (temperature 0), which is why every probe is stable and the determinism pair agrees (both members empty). The distribution is therefore the baseline of record for this delivery under the frozen probe configuration; the nine failing probes measure, on this delivery, reasoning-budget overflow at the cap rather than the named behaviour in isolation. Changing max_tokens would be a different battery (ili-probes/1 is frozen).",
+ "diagnostic_addendum": {
+  "calls": 1,
+  "model": "qwen3.5-9b",
+  "prompt_tokens": 24,
+  "completion_tokens": 126,
+  "total_tokens": 150,
+  "cash_usd_priced": 3.1e-05,
+  "finding": "response carries a separate 'reasoning' field (397 chars on the diagnostic prompt); content was '  42' once the budget allowed the reasoning to finish",
+  "total_salad_spend_2026_12_22_usd": 0.002148
+ }
+}

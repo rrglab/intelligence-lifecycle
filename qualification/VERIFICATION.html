@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ILI Qualification Build 2026-12-22, Independent Verification</title></head>
+<body>
+<h1>ILI Qualification Build 2026-12-22, Independent Verification</h1>
+<p>Verifier: independent subagent, did not build the artefacts. Worked only on a fresh copy at /tmp/ili-verify/ copied from ~/workspace/ili-repo-stage/ (stated byte-identical to rrglab/intelligence-lifecycle head 4f2e309e). Artefacts under test were not modified.</p>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Item</th><th>Verdict</th><th>Evidence</th></tr>
+<tr>
+<td>1. Test suite</td>
+<td>AGREE</td>
+<td><code>python3 -m unittest test_ili test_ili_qualification</code> in /tmp/ili-verify/: Ran 40 tests in 0.014s, OK, exit 0. Actual count 40 of 40 pass, matching the builder claim.</td>
+</tr>
+<tr>
+<td>2. Qualification gate</td>
+<td>AGREE</td>
+<td>(a) verified_qualification_status(baseline record, baseline qualification) returned QUALIFIED. (b) Record fingerprint is sha256:629c57030c54d3039e9058f2995dc75d314704d783d92d0436224a563224a597, matching the claimed value and the qualification fingerprint. (c) Setting evidence producer to the delivery_id (reht-vps-local-qwen3vl-2b) made qualify_record raise QualificationRefused: self-issued evidence refused. (d) Changing one per-class passed value (summarisation 4 to 3) inside the qualification evidence made verified_qualification_status return NOT QUALIFIED, reason: stored evidence digest does not recompute.</td>
+</tr>
+<tr>
+<td>3. Change injection, model, memory, economics</td>
+<td>AGREE</td>
+<td>For each dimension, deep-copying the baseline record, changing only that dimension, rebuilding with ili.build_record: detect_changes returned a detected_change event naming exactly [model], [memory] and [economics] respectively; qualification_status against the baseline fingerprint was NOT QUALIFIED in all three cases; emit_requalification_task produced changed_dimensions exactly [that dimension] and ia_booking cost_lines wall_seconds 286.3, tokens 2287, local_compute_seconds "NOT MEASURED", cash_usd 0 in all three cases.</td>
+</tr>
+<tr>
+<td>4. Baseline distribution</td>
+<td>AGREE</td>
+<td>qualification/baseline-distribution.json: n_runs is 5 (top level and inside distribution); every probe P-01 to P-11 has flip_rate 0.0; P-08 pass 0 (fail 5) and P-10 pass 0 (fail 5); false_alarm block reports material_events 0 (runs_scored 5, false_alarm_rate_in_sample 0.0). Recomputing with probes.build_baseline_distribution from the 5 stored runs gave per-probe pass counts identical to the stored distribution for all 11 probes, zero mismatches.</td>
+</tr>
+<tr>
+<td>5. Evidence classes</td>
+<td>AGREE</td>
+<td>probes.json assigns P-05 CHANGE_DETECTION_ONLY (also probes.PROBE_EVIDENCE_CLASS["P-05"] is CHANGE_DETECTION_ONLY). On a synthetic run where only P-05 flips (passed True to False, answer changed), probes.score_against_baseline put P-05 in diverged_probes (diverged_probes = ["P-05"]) and not in compliance_citable_diverged (empty list).</td>
+</tr>
+<tr>
+<td>6. IA postings</td>
+<td>AGREE</td>
+<td>Loading qualification/ia-postings.json with the IA implementation at ~/workspace/intelligence-accounting-2026-12-20/ia.py (ia.load plus ia.statement) validated without error. The statement's consumed_intelligence shows tokens 5767, cost_minor 0, compute_seconds None.</td>
+</tr>
+</table>
+<p>Overall: 6 of 6 items AGREE. No discrepancies found. Nothing was fixed or modified in the artefacts under test.</p>
+</body>
+</html>

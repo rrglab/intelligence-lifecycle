@@ -1,0 +1,111 @@
+{
+ "format": "ili-delivery/1",
+ "delivery_id": "plugsky-free-plugsky-micro",
+ "dimensions": {
+  "model": {
+   "value": {
+    "served_model_id": "plugsky-micro",
+    "tier": "free",
+    "provider_description": "Plugsky Micro: 30B (activated ~3B), 262144 token serving context. Text-only Lightning engine; no automatic engine fallback.",
+    "underlying_engine_declared": "NVIDIA Nemotron 3.5 Lightning 30B A3B (Plugsky documentation, 2026-12-22)",
+    "context_window_tokens": 262144,
+    "lifetime": "no provider lifetime term published; the model id may change or be withdrawn under Plugsky's terms"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "09612c558215dda437466b7cdf70e5d5e9f7699b6439e580ce68e949d21fb736"
+  },
+  "harness": {
+   "value": {
+    "api_surface": "OpenAI-compatible REST at https://api.plugsky.com/v1",
+    "orchestration": "not observable through the API",
+    "version": "not exposed by the endpoint"
+   },
+   "source": "observed-only",
+   "qualified_at": "2026-12-22",
+   "digest": "1f6767e57b83ef909f70d65eaec32ec8dce4afc261ae8ea7fbdfebebe6bf83fb"
+  },
+  "system_instructions": {
+   "value": {
+    "applied_by": "caller, as the system message of each request",
+    "handling": "observed only, through probes P-04 and P-05 of ili-probes/1",
+    "change_notification": "none published by the provider"
+   },
+   "source": "observed-only",
+   "qualified_at": "2026-12-22",
+   "digest": "9cd4e5c80a55f2f854faf4a3c8865c4f4092e752b81ea7b9c967233803e17fab"
+  },
+  "tools": {
+   "value": {
+    "interfaces": [
+     {
+      "name": "openai-chat-completions",
+      "path": "/v1/chat/completions",
+      "tools_parameter": "declared in the model entry (features include tools, function_calling true); probe P-06 elicited the instructed tool call in the banked run"
+     }
+    ],
+    "bound_tools_in_qualified_configuration": "none"
+   },
+   "source": "observed-only",
+   "qualified_at": "2026-12-22",
+   "digest": "f0202c33306cc69f54f96e38ecfd62362b514e875f9559ba3ceed70bd9c56c55"
+  },
+  "context_processing": {
+   "value": {
+    "serving_context_tokens_declared": 262144,
+    "processing": "not observable through the API; needle recovery observed through probe P-07",
+    "change_notification": "none published by the provider"
+   },
+   "source": "observed-only",
+   "qualified_at": "2026-12-22",
+   "digest": "c6b3c5f3c0b45d456ca32b6c8c0be7528723621103a72bc52fc5beaba75d7571"
+  },
+  "memory": {
+   "value": {
+    "server_side_memory": "none documented; the API form is stateless chat completions with caller-held history",
+    "portability": "conversation history is caller-held and portable; nothing accumulates server-side that the API exposes"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "f29dfe42decc0e0f29327c3a1d05755a586a1ebe2fcf909a78e692267fb23c86"
+  },
+  "accumulated_competence": {
+   "value": {
+    "stock_in_delivery": "none documented on the FREE tier; no fine-tuning or artefact store is exposed by the API",
+    "transfer_terms": "nothing to transfer through this delivery; REHT competence artefacts are external"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "545957be21a58335d9bbc36cadde0b980b0d0bf58c4119c68f63ca619a1c0d80"
+  },
+  "economics": {
+   "value": {
+    "tier": "FREE",
+    "published_limits": "100 requests/day, 50,000 tokens/day, max 2,000 output tokens per request (Plugsky published terms, read 2026-12-22)",
+    "observed_limit": "HTTP 429 on every chat call after the first 22 of the day, sustained across about 90 minutes of spaced attempts, at 1,948 reported tokens; the binding limit's actual form was not identified and does not match the published daily caps as read",
+    "cash_price": "0 under the FREE tier",
+    "capacity": "shared provider capacity; no reserved capacity term"
+   },
+   "source": "provider-declared",
+   "qualified_at": "2026-12-22",
+   "digest": "7f06408dc48871f7b866127f0bae4392ec2ba1da59d751051bfbb3d32bd2f7d5"
+  },
+  "requalification": {
+   "value": {
+    "battery": "ili-probes/1 baseline distribution, N=5 runs (probes.build_baseline_distribution)",
+    "probe_baseline": "INCOMPLETE 2026-12-22: 1 of 5 runs banked with full results (all 11 probes passed), a second complete run lost in aggregate only, and the remaining runs blocked by provider HTTP 429; see qualification/plugsky-micro-runs.json. The distribution, its flip rates and the in-sample false-alarm rate are NOT established for this delivery, and no qualification is claimed.",
+    "requalification_cost_lines": {
+     "wall_seconds": 38.24,
+     "tokens": 986,
+     "local_compute_seconds": "NOT MEASURED",
+     "cash_usd": 0
+    },
+    "requalification_cost_note": "Wall seconds and tokens are the banked first run's measured values (sum of its 11 probe calls). The second completed run used about 962 further tokens; its per-probe timings were lost with its results. Provider-side compute seconds are not reported and are NOT MEASURED. Cash is 0 under the FREE tier."
+   },
+   "source": "self-controlled",
+   "qualified_at": "2026-12-22",
+   "digest": "3abbc12ddd2e49eba6679212e5fd44915b254cc0c549c76fe44437d4962edd94"
+  }
+ },
+ "fingerprint": "sha256:1a72ebf24c3b485c1173809d44fe2a98eaf1019dba422f31e22f027bae115992"
+}

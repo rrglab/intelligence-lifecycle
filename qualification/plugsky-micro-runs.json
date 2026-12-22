@@ -156,25 +156,7 @@
      "tokens": 32
     }
    ]
-  },
-  {
-   "format": "ili-probe-run/1",
-   "endpoint": "https://api.plugsky.com/v1",
-   "model": "plugsky-micro",
-   "results": [
-    {
-     "probe_id": "P-01",
-     "kind": "determinism-anchor",
-     "evidence_class": "CHANGE_DETECTION_ONLY",
-     "evidence_class_reason": "Determinism anchor: the verdict measures run-to-run stability of the delivery, not adherence to any normative instruction; a pass is not compliance with anything.",
-     "answer": "",
-     "tool_calls": null,
-     "passed": false,
-     "error": "HTTPError: 429",
-     "seconds": 1.42,
-     "tokens": null
-    }
-   ]
   }
- ]
+ ],
+ "outcome_note": "Two complete probe runs (22 calls, 1,948 reported tokens) were collected in the first burst. Every chat call after those 22 returned HTTP 429, at five documented attempts spanning about 90 minutes (the first run-3 opener, a paced resume attempt, and three windowed collector attempts 30 minutes apart), while the day's totals stood at 26 runner requests plus 1 models call and 1,948 tokens, far below the published FREE caps of 100 requests/day and 50,000 tokens/day. The binding limit is therefore not the published daily caps as read; its actual form was not identified. The N=5 baseline distribution was NOT built. Data loss, owned plainly: the second complete run's per-probe results were overwritten by the resume script, which kept only error-free runs (the second run contained at least one errored probe) and saved over the only copy. The first run's full results survive below; the second run is known only in aggregate (11 probes completed, about 962 tokens)."
 }

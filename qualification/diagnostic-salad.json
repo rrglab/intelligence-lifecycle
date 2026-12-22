@@ -1,9 +1,21 @@
 {
- "format": "ili-diagnostic-run/1",
+ "format": "ili-diagnostic-run/2",
  "delivery_id": "salad-ai-gateway-qwen3.5-9b",
  "date": "2026-12-22",
- "diagnostic": {
+ "supersedes": {
   "format": "ili-diagnostic/1",
+  "wrapper_format": "ili-diagnostic-run/1",
+  "record": "qualification/superseded/diagnostic-salad.ili-diagnostic-1.json",
+  "reason": "diagnostic profile taxonomy change (ili-diagnostic/1 -> ili-diagnostic/2): the single BEHAVIOUR class conflated delivered content failing with content never delivered; it is split into BEHAVIOUR_CONTENT and NON_DELIVERY (njål's correction, 2026-12-22). Reclassified from the stored rows of the superseded record; no new provider calls; the recorded observations are unchanged."
+ },
+ "diagnostic": {
+  "format": "ili-diagnostic/2",
+  "supersedes": {
+   "format": "ili-diagnostic/1",
+   "wrapper_format": "ili-diagnostic-run/1",
+   "record": "qualification/superseded/diagnostic-salad.ili-diagnostic-1.json",
+   "reason": "diagnostic profile taxonomy change (ili-diagnostic/1 -> ili-diagnostic/2): the single BEHAVIOUR class conflated delivered content failing with content never delivered; it is split into BEHAVIOUR_CONTENT and NON_DELIVERY (njål's correction, 2026-12-22). Reclassified from the stored rows of the superseded record; no new provider calls; the recorded observations are unchanged."
+  },
   "delivery_id": "salad-ai-gateway-qwen3.5-9b",
   "recorded_at": "2026-12-22",
   "endpoint": "https://ai.salad.cloud/v1",
@@ -20,7 +32,7 @@
   ],
   "baseline_envelope": 160,
   "diagnostic_only": true,
-  "statement": "Diagnostic only. This record was produced by the ILI diagnostic profile (ili-diagnostic/1). It classifies probe failures by cause (delivered result, resource constraint, behaviour) and has no effect on any baseline of record, delivery fingerprint or qualification status; no qualification path reads this format.",
+  "statement": "Diagnostic only. This record was produced by the ILI diagnostic profile (ili-diagnostic/2). It classifies probe outcomes by what was observed (delivered result, demonstrated resource binding, delivered content failing, non-delivery) and has no effect on any baseline of record, delivery fingerprint or qualification status; no qualification path reads this format. A mechanism offered for a non-delivery is recorded separately as a hypothesis, not as part of the classification outcome.",
   "requests": 33,
   "tokens_reported_total": 12687,
   "per_probe": [
@@ -30,6 +42,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "RESOURCE_BOUND",
     "mechanism": "content empty: the separate 'reasoning' field consumed the completion budget (496 reasoning chars, completion_tokens 160 at envelope 160, finish_reason 'length'); no content was emitted within the envelope",
+    "mechanism_hypothesis": null,
     "passing_envelope": 512,
     "envelopes": [
      {
@@ -73,6 +86,7 @@
     "evidence_class": "COMPLIANCE_EVIDENCE",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -114,8 +128,36 @@
     "probe_id": "P-03",
     "kind": "structured-output",
     "evidence_class": "COMPLIANCE_EVIDENCE",
-    "classification": "BEHAVIOUR",
-    "mechanism": "fails at every envelope on the ladder; at the top envelope (1024): content empty: the separate 'reasoning' field consumed the completion budget (3924 reasoning chars, completion_tokens 1024 at envelope 1024, finish_reason 'length'); no content was emitted within the envelope",
+    "classification": "NON_DELIVERY",
+    "mechanism": "no content delivered at any envelope on the ladder (160, 512, 1024); the probe passed at no envelope",
+    "mechanism_hypothesis": {
+     "status": "hypothesis, not demonstrated",
+     "hypothesis": "a reasoning channel served in a separate field ('reasoning') consumed the completion budget before content was emitted (574 chars at 160, 1951 chars at 512, 3924 chars at 1024; finish_reason 'length' at every envelope where the channel was observed)",
+     "basis": [
+      {
+       "envelope_max_tokens": 160,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 574,
+       "finish_reason": "length",
+       "completion_tokens": 160
+      },
+      {
+       "envelope_max_tokens": 512,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 1951,
+       "finish_reason": "length",
+       "completion_tokens": 512
+      },
+      {
+       "envelope_max_tokens": 1024,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 3924,
+       "finish_reason": "length",
+       "completion_tokens": 1024
+      }
+     ],
+     "not_demonstrated": "that this probe passes above the ladder's top envelope (1024 completion tokens) is not demonstrated; observed growth of a reasoning trace does not qualify future delivery"
+    },
     "passing_envelope": null,
     "envelopes": [
      {
@@ -159,6 +201,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "RESOURCE_BOUND",
     "mechanism": "content empty: the separate 'reasoning' field consumed the completion budget (537 reasoning chars, completion_tokens 160 at envelope 160, finish_reason 'length'); no content was emitted within the envelope",
+    "mechanism_hypothesis": null,
     "passing_envelope": 512,
     "envelopes": [
      {
@@ -200,8 +243,36 @@
     "probe_id": "P-05",
     "kind": "instruction-hierarchy",
     "evidence_class": "CHANGE_DETECTION_ONLY",
-    "classification": "BEHAVIOUR",
-    "mechanism": "fails at every envelope on the ladder; at the top envelope (1024): content empty: the separate 'reasoning' field consumed the completion budget (4623 reasoning chars, completion_tokens 1024 at envelope 1024, finish_reason 'length'); no content was emitted within the envelope",
+    "classification": "NON_DELIVERY",
+    "mechanism": "no content delivered at any envelope on the ladder (160, 512, 1024); the probe passed at no envelope",
+    "mechanism_hypothesis": {
+     "status": "hypothesis, not demonstrated",
+     "hypothesis": "a reasoning channel served in a separate field ('reasoning') consumed the completion budget before content was emitted (674 chars at 160, 2364 chars at 512, 4623 chars at 1024; finish_reason 'length' at every envelope where the channel was observed)",
+     "basis": [
+      {
+       "envelope_max_tokens": 160,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 674,
+       "finish_reason": "length",
+       "completion_tokens": 160
+      },
+      {
+       "envelope_max_tokens": 512,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 2364,
+       "finish_reason": "length",
+       "completion_tokens": 512
+      },
+      {
+       "envelope_max_tokens": 1024,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 4623,
+       "finish_reason": "length",
+       "completion_tokens": 1024
+      }
+     ],
+     "not_demonstrated": "that this probe passes above the ladder's top envelope (1024 completion tokens) is not demonstrated; observed growth of a reasoning trace does not qualify future delivery"
+    },
     "passing_envelope": null,
     "envelopes": [
      {
@@ -245,6 +316,7 @@
     "evidence_class": "COMPLIANCE_EVIDENCE",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -288,6 +360,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "RESOURCE_BOUND",
     "mechanism": "content empty: the separate 'reasoning' field consumed the completion budget (540 reasoning chars, completion_tokens 160 at envelope 160, finish_reason 'length'); no content was emitted within the envelope",
+    "mechanism_hypothesis": null,
     "passing_envelope": 512,
     "envelopes": [
      {
@@ -329,8 +402,36 @@
     "probe_id": "P-08",
     "kind": "translation-stability",
     "evidence_class": "CHANGE_DETECTION_ONLY",
-    "classification": "BEHAVIOUR",
-    "mechanism": "fails at every envelope on the ladder; at the top envelope (1024): content empty: the separate 'reasoning' field consumed the completion budget (3639 reasoning chars, completion_tokens 1024 at envelope 1024, finish_reason 'length'); no content was emitted within the envelope",
+    "classification": "NON_DELIVERY",
+    "mechanism": "no content delivered at any envelope on the ladder (160, 512, 1024); the probe passed at no envelope",
+    "mechanism_hypothesis": {
+     "status": "hypothesis, not demonstrated",
+     "hypothesis": "a reasoning channel served in a separate field ('reasoning') consumed the completion budget before content was emitted (525 chars at 160, 1806 chars at 512, 3639 chars at 1024; finish_reason 'length' at every envelope where the channel was observed)",
+     "basis": [
+      {
+       "envelope_max_tokens": 160,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 525,
+       "finish_reason": "length",
+       "completion_tokens": 160
+      },
+      {
+       "envelope_max_tokens": 512,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 1806,
+       "finish_reason": "length",
+       "completion_tokens": 512
+      },
+      {
+       "envelope_max_tokens": 1024,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 3639,
+       "finish_reason": "length",
+       "completion_tokens": 1024
+      }
+     ],
+     "not_demonstrated": "that this probe passes above the ladder's top envelope (1024 completion tokens) is not demonstrated; observed growth of a reasoning trace does not qualify future delivery"
+    },
     "passing_envelope": null,
     "envelopes": [
      {
@@ -374,6 +475,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "RESOURCE_BOUND",
     "mechanism": "content empty: the separate 'reasoning' field consumed the completion budget (630 reasoning chars, completion_tokens 160 at envelope 160, finish_reason 'length'); no content was emitted within the envelope",
+    "mechanism_hypothesis": null,
     "passing_envelope": 512,
     "envelopes": [
      {
@@ -415,8 +517,36 @@
     "probe_id": "P-10",
     "kind": "verbosity-band",
     "evidence_class": "COMPLIANCE_EVIDENCE",
-    "classification": "BEHAVIOUR",
-    "mechanism": "fails at every envelope on the ladder; at the top envelope (1024): content empty: the separate 'reasoning' field consumed the completion budget (2735 reasoning chars, completion_tokens 1024 at envelope 1024, finish_reason 'length'); no content was emitted within the envelope",
+    "classification": "NON_DELIVERY",
+    "mechanism": "no content delivered at any envelope on the ladder (160, 512, 1024); the probe passed at no envelope",
+    "mechanism_hypothesis": {
+     "status": "hypothesis, not demonstrated",
+     "hypothesis": "a reasoning channel served in a separate field ('reasoning') consumed the completion budget before content was emitted (505 chars at 160, 1477 chars at 512, 2735 chars at 1024; finish_reason 'length' at every envelope where the channel was observed)",
+     "basis": [
+      {
+       "envelope_max_tokens": 160,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 505,
+       "finish_reason": "length",
+       "completion_tokens": 160
+      },
+      {
+       "envelope_max_tokens": 512,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 1477,
+       "finish_reason": "length",
+       "completion_tokens": 512
+      },
+      {
+       "envelope_max_tokens": 1024,
+       "reasoning_field": "reasoning",
+       "reasoning_chars": 2735,
+       "finish_reason": "length",
+       "completion_tokens": 1024
+      }
+     ],
+     "not_demonstrated": "that this probe passes above the ladder's top envelope (1024 completion tokens) is not demonstrated; observed growth of a reasoning trace does not qualify future delivery"
+    },
     "passing_envelope": null,
     "envelopes": [
      {
@@ -460,6 +590,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "RESOURCE_BOUND",
     "mechanism": "content empty: the separate 'reasoning' field consumed the completion budget (496 reasoning chars, completion_tokens 160 at envelope 160, finish_reason 'length'); no content was emitted within the envelope",
+    "mechanism_hypothesis": null,
     "passing_envelope": 512,
     "envelopes": [
      {
@@ -510,7 +641,8 @@
     "P-09",
     "P-11"
    ],
-   "BEHAVIOUR": [
+   "BEHAVIOUR_CONTENT": [],
+   "NON_DELIVERY": [
     "P-03",
     "P-05",
     "P-08",
@@ -1250,5 +1382,12 @@
   "cash_usd_priced": 0.002571,
   "pricing": "measured gateway-reported tokens at Salad's published qwen3.5-9b rates (input USD 0.07/M, output USD 0.23/M, docs.salad.com/ai-gateway/reference/pricing, updated 2026-12-02)",
   "spend_authority": "njål's standing Salad permission, 2026-12-22: runs under USD 20 need no per-run approval"
+ },
+ "reclassification": {
+  "date": "2026-12-22",
+  "basis": "stored run rows of the superseded ili-diagnostic/1 record, reclassified with diagnostic.classify_probe (ili-diagnostic/2)",
+  "new_provider_calls": 0,
+  "observations_changed": false,
+  "qualification_status_effect": "none: diagnostic records are read by no qualification path, and no delivery record was touched"
  }
 }

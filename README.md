@@ -51,7 +51,7 @@ probes failed deterministically without the named behaviour ever
 being reached. Classifying that as competence failure would be a
 measurement error.
 
-`diagnostic.py` (format `ili-diagnostic/1`) separates the three. It
+`diagnostic.py` (format `ili-diagnostic/2`) separates the three. It
 runs the same frozen probes, byte-identical prompts and checks,
 across a declared ladder of completion-token envelopes anchored at
 the frozen baseline envelope (160, then 512, then 1024; everything
@@ -59,29 +59,50 @@ else identical), and classifies each probe:
 
 * **DELIVERED**: passes at the baseline envelope.
 * **RESOURCE_BOUND**: fails at the baseline envelope, passes when
-  the envelope is raised; the mechanism observed at the failing
-  envelope is named (for example the reasoning field consuming the
-  budget, detected from the response structure).
-* **BEHAVIOUR**: fails at every envelope on the ladder, with what
-  was observed at the top envelope named exactly.
+  the envelope is raised (demonstrated delivery at the higher
+  envelope); the mechanism observed at the failing envelope is
+  named (for example the reasoning field consuming the budget,
+  detected from the response structure).
+* **BEHAVIOUR_CONTENT**: fails at every envelope, and content was
+  delivered at at least one envelope: the delivered content itself
+  fails the check. The only class that documents a failure of
+  delivered content.
+* **NON_DELIVERY**: fails at every envelope, and no content was
+  delivered at any envelope. Missing delivery is not evidence of
+  missing competence (ENTP: evidence does not transfer between
+  dimensions), so the classification records only the observed
+  non-delivery. A mechanism offered for it is carried in a separate
+  `mechanism_hypothesis` field, marked as hypothesis; that the
+  probe would pass above the ladder's top envelope is not
+  demonstrated and is not implied.
 * **UNMEASURED**: the baseline-envelope call itself errored.
 
-The profile is diagnostic only, and that is enforced structurally,
-not by convention: it takes no delivery record as input, imports
-nothing from `ili.py`, performs no file writes, and emits a format
-no qualification path reads. It cannot alter a baseline of record
-or a qualification status; the frozen baseline stays exactly as it
-is, and the ladder's first envelope is required to equal it. First
-runs (2026-12-22, in `qualification/diagnostic-salad.json` and
+The /2 taxonomy (2026-12-22) splits the single BEHAVIOUR class of
+`ili-diagnostic/1`, which conflated delivered content failing with
+content never being delivered. The first runs were re-issued under
+/2 by reclassifying their stored rows (no new provider calls; the
+recorded observations are unchanged), and the /1 records are
+preserved under `qualification/superseded/` with a superseded-by
+pointer. The profile is diagnostic only, and that is enforced
+structurally, not by convention: it takes no delivery record as
+input, imports nothing from `ili.py`, performs no file writes, and
+emits a format no qualification path reads. It cannot alter a
+baseline of record or a qualification status; the frozen baseline
+stays exactly as it is, and the ladder's first envelope is required
+to equal it. First runs (2026-12-22, in
+`qualification/diagnostic-salad.json` and
 `qualification/diagnostic-local.json`): on Salad, P-02 and P-06 are
 DELIVERED, five probes are RESOURCE_BOUND (they pass at 512), and
-four are BEHAVIOUR by the ladder's definition, with the mechanism
-named exactly: their reasoning traces still consume the full
-1024-token envelope, so content is never emitted within the ladder.
-On the local delivery the same profile shows no resource binding at
-all: nine probes DELIVERED, and the two known baseline failures
-(P-08, P-10) fail on content actually delivered at every envelope,
-which is what a behavioural failure looks like when it is one.
+four (P-03, P-05, P-08, P-10) are NON_DELIVERY: no content was
+delivered at any envelope on the ladder, their reasoning traces
+growing past even the 1024-token envelope; the reasoning-budget
+mechanism is recorded as a hypothesis, and delivery above 1024 is
+not demonstrated. None of the nine Salad failures is a failure of
+delivered content. On the local delivery the same profile shows no
+resource binding at all: nine probes DELIVERED, and the two known
+baseline failures (P-08, P-10) are BEHAVIOUR_CONTENT, failing on
+content actually delivered at every envelope, which is what a
+behavioural failure looks like when it is one.
 
 ## Contents
 
@@ -101,7 +122,8 @@ which is what a behavioural failure looks like when it is one.
   blockers, the Intelligence Accounting postings, and the
   diagnostic-profile runs against the Salad and local deliveries
   (`run_diagnostic_salad.py`, `run_diagnostic_local.py` are the
-  runners).
+  runners), with the superseded `ili-diagnostic/1` records
+  preserved under `qualification/superseded/`.
 * `integration/`: the JevRouter delivery-qualification integration
   (landed in the operative JevRouter checkout) and its tests.
 * `institution/`: the 12-month Intelligence Lifecycle Agreement, the

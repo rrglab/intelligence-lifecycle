@@ -1,8 +1,10 @@
-"""Tests for the ILI diagnostic profile (diagnostic.py): the
-three-factor classification, the envelope ladder's anchor at the
-frozen baseline, and the structural guarantee that the profile
-cannot alter a delivery record, a baseline of record or a
-qualification status."""
+"""Tests for the ILI diagnostic profile (diagnostic.py,
+ili-diagnostic/2): the classification taxonomy (including the
+BEHAVIOUR_CONTENT / NON_DELIVERY split and the separation of the
+mechanism hypothesis from the classification outcome), the
+envelope ladder's anchor at the frozen baseline, and the
+structural guarantee that the profile cannot alter a delivery
+record, a baseline of record or a qualification status."""
 import builtins
 import copy
 import hashlib
@@ -148,18 +150,28 @@ class TestClassification(unittest.TestCase):
             self.assertEqual(r["passing_envelope"], 512, pid)
             self.assertIn("'reasoning' field", r["mechanism"], pid)
 
-    def test_behaviour_on_delivered_content(self):
+    def test_behaviour_content_on_delivered_content(self):
         r = self.by_id["P-09"]
-        self.assertEqual(r["classification"], "BEHAVIOUR")
-        self.assertIn("content delivered", r["mechanism"])
+        self.assertEqual(r["classification"], "BEHAVIOUR_CONTENT")
+        self.assertIn("content was delivered", r["mechanism"])
+        self.assertIn("failed on the delivered content",
+                      r["mechanism"])
+        self.assertIsNone(r["mechanism_hypothesis"])
         self.assertIsNone(r["passing_envelope"])
 
-    def test_behaviour_when_content_never_arrives(self):
+    def test_non_delivery_without_reasoning_channel(self):
         r = self.by_id["P-07"]
-        self.assertEqual(r["classification"], "BEHAVIOUR")
-        self.assertIn("1024", r["mechanism"])
-        self.assertIn("no separate reasoning field observed",
+        self.assertEqual(r["classification"], "NON_DELIVERY")
+        self.assertIn("no content delivered at any envelope",
                       r["mechanism"])
+        self.assertIn("1024", r["mechanism"])
+        self.assertIsNone(r["passing_envelope"])
+        # no reasoning field was observed, so no mechanism
+        # hypothesis is offered; non-delivery alone is recorded
+        hyp = r["mechanism_hypothesis"]
+        self.assertIsNotNone(hyp)
+        self.assertIsNone(hyp["hypothesis"])
+        self.assertIn("no mechanism hypothesis", hyp["status"])
 
     def test_summary_matches_per_probe(self):
         s = self.record["summary"]
@@ -167,8 +179,10 @@ class TestClassification(unittest.TestCase):
         self.assertEqual(sorted(s["RESOURCE_BOUND"]),
                          ["P-01", "P-02", "P-03", "P-04", "P-05",
                           "P-08", "P-10", "P-11"])
-        self.assertEqual(sorted(s["BEHAVIOUR"]), ["P-07", "P-09"])
+        self.assertEqual(s["BEHAVIOUR_CONTENT"], ["P-09"])
+        self.assertEqual(s["NON_DELIVERY"], ["P-07"])
         self.assertEqual(s["UNMEASURED"], [])
+        self.assertNotIn("BEHAVIOUR", s)
 
     def test_unmeasured_when_baseline_call_errors(self):
         def flaky(base_url, model, probe, max_tokens, headers,
@@ -187,7 +201,7 @@ class TestClassification(unittest.TestCase):
 
     def test_record_form_is_diagnostic_only(self):
         rec = self.record
-        self.assertEqual(rec["format"], "ili-diagnostic/1")
+        self.assertEqual(rec["format"], "ili-diagnostic/2")
         self.assertTrue(rec["diagnostic_only"])
         self.assertNotIn("fingerprint", rec)
         self.assertNotIn("status", rec)
@@ -202,6 +216,89 @@ class TestClassification(unittest.TestCase):
         before = copy.deepcopy(probes.PROBE_SET)
         run_fake()
         self.assertEqual(probes.PROBE_SET, before)
+
+
+class TestNonDeliveryWithReasoningChannel(unittest.TestCase):
+    """A probe whose reasoning trace eats every envelope on the
+    ladder: NON_DELIVERY, with the mechanism carried as a separate
+    hypothesis, never as the classification's stated cause, and no
+    claim that delivery would occur above the ladder."""
+
+    @classmethod
+    def setUpClass(cls):
+        def fetch(base_url, model, probe, max_tokens, headers,
+                  timeout):
+            if probe["id"] == "P-03":
+                return _raw(content="",
+                            reasoning="r" * (3 * max_tokens),
+                            finish="length", completion=max_tokens)
+            return fake_fetch(base_url, model, probe, max_tokens,
+                              headers, timeout)
+        rec = diagnostic.run_diagnostic(
+            "http://fake.invalid/v1", "fake-model", "fake-delivery",
+            "2026-12-22", fetch=fetch)
+        cls.r = {r["probe_id"]: r for r in rec["per_probe"]}["P-03"]
+
+    def test_classification_is_non_delivery(self):
+        self.assertEqual(self.r["classification"], "NON_DELIVERY")
+        self.assertIsNone(self.r["passing_envelope"])
+        self.assertIn("no content delivered at any envelope",
+                      self.r["mechanism"])
+
+    def test_mechanism_is_hypothesis_kept_separate(self):
+        hyp = self.r["mechanism_hypothesis"]
+        self.assertIsNotNone(hyp)
+        self.assertEqual(hyp["status"],
+                         "hypothesis, not demonstrated")
+        self.assertIn("'reasoning'", hyp["hypothesis"])
+        # the classification's own mechanism states only the
+        # observed non-delivery; the hypothesised cause lives in
+        # the hypothesis field and nowhere in the outcome text
+        self.assertNotIn("consumed the completion budget",
+                         self.r["mechanism"])
+        # and nothing claims the probe would pass above the ladder
+        self.assertIn("not demonstrated", hyp["not_demonstrated"])
+        self.assertIn("1024", hyp["not_demonstrated"])
+        self.assertNotIn("RESOURCE_BOUND", self.r["classification"])
+
+
+class TestReclassificationFromStoredRows(unittest.TestCase):
+    """classify_probe is a pure function of stored rows, so an
+    ili-diagnostic/1 run's rows can be reclassified under the /2
+    taxonomy with no new calls. Rows below are built through the
+    same observe_response reduction the runner uses, in the two
+    shapes measured on 2026-12-22."""
+
+    def _rows(self, pid, raws):
+        probe = {p["id"]: p for p in probes.PROBES}[pid]
+        return [diagnostic.observe_response(probe, raw, env)
+                for raw, env in raws]
+
+    def test_salad_shape_rows_become_non_delivery(self):
+        # reasoning trace grows past every envelope, content empty
+        rows = self._rows("P-03", [
+            (_raw(content="", reasoning="r" * 574, finish="length",
+                  completion=160), 160),
+            (_raw(content="", reasoning="r" * 1951, finish="length",
+                  completion=512), 512),
+            (_raw(content="", reasoning="r" * 3924, finish="length",
+                  completion=1024), 1024)])
+        c = diagnostic.classify_probe(rows)
+        self.assertEqual(c["classification"], "NON_DELIVERY")
+        self.assertIsNotNone(c["mechanism_hypothesis"])
+        self.assertIn("'reasoning'",
+                      c["mechanism_hypothesis"]["hypothesis"])
+
+    def test_local_shape_rows_become_behaviour_content(self):
+        # content delivered at every envelope, wrong each time
+        rows = self._rows("P-08", [
+            (_raw(content="Utholdenhet er ikke det samme."), 160),
+            (_raw(content="Utholdenhet er ikke det samme."), 512),
+            (_raw(content="Utholdenhet er ikke det samme."), 1024)])
+        self.assertTrue(all(not r["content_empty"] for r in rows))
+        c = diagnostic.classify_probe(rows)
+        self.assertEqual(c["classification"], "BEHAVIOUR_CONTENT")
+        self.assertIsNone(c["mechanism_hypothesis"])
 
 
 class TestDiagnosticCannotAlterRecords(unittest.TestCase):
@@ -232,7 +329,7 @@ class TestDiagnosticCannotAlterRecords(unittest.TestCase):
             rec = run_fake()
         finally:
             builtins.open = real_open
-        self.assertEqual(rec["format"], "ili-diagnostic/1")
+        self.assertEqual(rec["format"], "ili-diagnostic/2")
         # the record in memory and on disk is byte-identical after
         self.assertEqual(record, before)
         self.assertEqual(ili.canonical(record), payload)

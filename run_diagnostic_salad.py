@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Run the ILI diagnostic profile (ili-diagnostic/1) against the
+"""Run the ILI diagnostic profile (ili-diagnostic/2) against the
 Salad AI Gateway delivery for qwen3.5-9b: the frozen probes across
 the envelope ladder 160 / 512 / 1024, classifying each probe as
-DELIVERED, RESOURCE_BOUND, BEHAVIOUR or UNMEASURED. Diagnostic
-only: it cannot and does not touch the delivery record or the
-baseline of record (qualification/salad-distribution.json).
+DELIVERED, RESOURCE_BOUND, BEHAVIOUR_CONTENT, NON_DELIVERY or
+UNMEASURED. Diagnostic only: it cannot and does not touch the
+delivery record or the baseline of record
+(qualification/salad-distribution.json).
 
 Spend: njål's standing permission, 2026-12-22 (runs under USD 20 on
 the Salad organisation balance need no per-run approval). Expected
@@ -15,8 +16,8 @@ from /home/njaal/.env into this process only; the value is never
 printed, logged, copied or written to any output file.
 
 Output (in the working directory on Acer):
-  diagnostic-salad.json  (ili-diagnostic-run/1 wrapper: the
-  ili-diagnostic/1 record plus measured run accounting)
+  diagnostic-salad.json  (ili-diagnostic-run/2 wrapper: the
+  ili-diagnostic/2 record plus measured run accounting)
 """
 import json
 import sys
@@ -57,7 +58,7 @@ def main():
     tokens_complete = all(r["total_tokens"] is not None for r in rows)
     cash = round(prompt_t * RATE_IN + completion_t * RATE_OUT, 6)
     out = {
-        "format": "ili-diagnostic-run/1",
+        "format": "ili-diagnostic-run/2",
         "delivery_id": DELIVERY_ID, "date": DATE,
         "diagnostic": rec,
         "accounting": {

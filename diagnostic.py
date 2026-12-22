@@ -1,4 +1,4 @@
-"""The ILI diagnostic profile (ili-diagnostic/1).
+"""The ILI diagnostic profile (ili-diagnostic/2).
 
 The frozen probe set (ili-probes/1) scores a delivery at one fixed
 resource envelope: the frozen params' completion budget of 160
@@ -23,15 +23,34 @@ to the frozen params) and classifies each probe:
   * DELIVERED: passes at the baseline envelope. The qualified
     configuration delivers the behaviour.
   * RESOURCE_BOUND: fails at the baseline envelope, passes when the
-    envelope is raised. The mechanism observed at the failing
-    envelope is named (for example the separate reasoning field
-    consuming the budget).
-  * BEHAVIOUR: fails at every envelope on the ladder. What was
-    observed at the top envelope is named exactly: content delivered
-    and the check failed on it, or content still not delivered, with
-    the mechanism as observed there.
+    envelope is raised (demonstrated delivery at the higher
+    envelope). The mechanism observed at the failing envelope is
+    named (for example the separate reasoning field consuming the
+    budget).
+  * BEHAVIOUR_CONTENT: fails at every envelope on the ladder, and
+    content was delivered at at least one envelope: the delivered
+    content itself fails the frozen check. This is the only class
+    that documents a failure of delivered content.
+  * NON_DELIVERY: fails at every envelope on the ladder, and no
+    content was delivered at any envelope. Missing delivery is not
+    evidence of missing competence: the classification records only
+    the observed non-delivery. Any mechanism offered for it (for
+    example a reasoning channel consuming the budget) is carried in
+    a separate mechanism_hypothesis field, marked as hypothesis,
+    never merged into the classification outcome; and that the
+    probe would pass above the ladder's top envelope is NOT
+    demonstrated and is not implied.
   * UNMEASURED: the baseline-envelope call itself errored, so no
     classification is possible; the error is named.
+
+ili-diagnostic/2 (2026-12-22) splits the single BEHAVIOUR class of
+ili-diagnostic/1, which conflated two different facts: delivered
+content failing, and content never being delivered at all. The
+taxonomy change is the reason the /1 diagnostic records were
+re-issued under this format: reclassification operates on the
+stored observations (the run rows), which are carried over
+unchanged; only the interpretation changes. Reclassification
+triggers no change to any delivery record or qualification status.
 
 DIAGNOSTIC ONLY. This module is structurally incapable of altering
 a baseline of record or a qualification status:
@@ -43,7 +62,7 @@ a baseline of record or a qualification status:
     nothing from ili.py, so it cannot reach the record, fingerprint
     or qualification machinery;
   * it performs no file writes of any kind; the caller decides what
-    to persist, and what it persists is an ili-diagnostic/1 record,
+    to persist, and what it persists is an ili-diagnostic/2 record,
     a different format that no qualification path reads;
   * its output carries diagnostic_only: true and no fingerprint or
     status field.
@@ -60,21 +79,24 @@ import urllib.request
 
 import probes
 
-FORMAT = "ili-diagnostic/1"
+FORMAT = "ili-diagnostic/2"
 
 BASELINE_ENVELOPE = probes.PROBE_SET["params"]["max_tokens"]
 DEFAULT_ENVELOPES = (BASELINE_ENVELOPE, 512, 1024)
 
-CLASSIFICATIONS = ("DELIVERED", "RESOURCE_BOUND", "BEHAVIOUR",
-                   "UNMEASURED")
+CLASSIFICATIONS = ("DELIVERED", "RESOURCE_BOUND", "BEHAVIOUR_CONTENT",
+                   "NON_DELIVERY", "UNMEASURED")
 
 DIAGNOSTIC_ONLY_STATEMENT = (
     "Diagnostic only. This record was produced by the ILI "
-    "diagnostic profile (ili-diagnostic/1). It classifies probe "
-    "failures by cause (delivered result, resource constraint, "
-    "behaviour) and has no effect on any baseline of record, "
-    "delivery fingerprint or qualification status; no qualification "
-    "path reads this format.")
+    "diagnostic profile (ili-diagnostic/2). It classifies probe "
+    "outcomes by what was observed (delivered result, demonstrated "
+    "resource binding, delivered content failing, non-delivery) "
+    "and has no effect on any baseline of record, delivery "
+    "fingerprint or qualification status; no qualification path "
+    "reads this format. A mechanism offered for a non-delivery is "
+    "recorded separately as a hypothesis, not as part of the "
+    "classification outcome.")
 
 # Message fields, other than "content", in which a serving stack may
 # place a reasoning trace that is billed against the same completion
@@ -194,37 +216,115 @@ def error_row(probe, envelope, error, seconds):
 
 # --------------------------------------------------- classification
 
+def _non_delivery_hypothesis(rows):
+    """The mechanism hypothesis for a NON_DELIVERY probe, built
+    from the rows' own response structure and kept separate from
+    the classification outcome. A hypothesis is offered only where
+    the observations support one; it is never a demonstrated cause,
+    and it never claims delivery above the ladder's top envelope:
+    observed growth of a reasoning trace does not qualify future
+    delivery."""
+    top_env = max(r["envelope_max_tokens"] for r in rows)
+    with_reasoning = [r for r in rows if r["reasoning_chars"] > 0]
+    basis = [
+        {"envelope_max_tokens": r["envelope_max_tokens"],
+         "reasoning_field": r["reasoning_field"],
+         "reasoning_chars": r["reasoning_chars"],
+         "finish_reason": r["finish_reason"],
+         "completion_tokens": r["completion_tokens"]}
+        for r in sorted(rows,
+                        key=lambda r: r["envelope_max_tokens"])]
+    not_demonstrated = (
+        f"that this probe passes above the ladder's top envelope "
+        f"({top_env} completion tokens) is not demonstrated; "
+        f"observed growth of a reasoning trace does not qualify "
+        f"future delivery")
+    if with_reasoning:
+        fields = sorted({r["reasoning_field"]
+                         for r in with_reasoning})
+        growth = ", ".join(
+            f"{r['reasoning_chars']} chars at "
+            f"{r['envelope_max_tokens']}"
+            for r in sorted(with_reasoning,
+                            key=lambda r: r["envelope_max_tokens"]))
+        return {
+            "status": "hypothesis, not demonstrated",
+            "hypothesis": (
+                f"a reasoning channel served in a separate field "
+                f"({', '.join(repr(f) for f in fields)}) consumed "
+                f"the completion budget before content was emitted "
+                f"({growth}; finish_reason 'length' at every "
+                f"envelope where the channel was observed)"),
+            "basis": basis,
+            "not_demonstrated": not_demonstrated}
+    return {
+        "status": "no mechanism hypothesis supported by the "
+                  "observations",
+        "hypothesis": None,
+        "basis": basis,
+        "not_demonstrated": not_demonstrated}
+
+
 def classify_probe(rows):
     """rows: this probe's observations, one per envelope, ascending.
-    Returns the three-factor classification with the mechanism as
-    observed. Pure: a function of the rows only."""
+    Returns the classification with the mechanism as observed, and,
+    for NON_DELIVERY only, a mechanism hypothesis kept separate
+    from the outcome. Pure: a function of the rows only, so stored
+    rows from an earlier run can be reclassified without new calls.
+
+    The split between the two failure classes is decided by one
+    recorded fact: whether content was delivered at any envelope.
+    Content delivered and failing is BEHAVIOUR_CONTENT; no content
+    delivered at any envelope is NON_DELIVERY."""
     by_env = {r["envelope_max_tokens"]: r for r in rows}
     base = by_env[BASELINE_ENVELOPE]
     top_env = max(by_env)
     if base["error"]:
         return {"classification": "UNMEASURED",
                 "mechanism": base["mechanism"],
+                "mechanism_hypothesis": None,
                 "passing_envelope": None}
     if base["passed"]:
         return {"classification": "DELIVERED",
                 "mechanism": None,
+                "mechanism_hypothesis": None,
                 "passing_envelope": BASELINE_ENVELOPE}
     for env in sorted(by_env):
         if env > BASELINE_ENVELOPE and by_env[env]["passed"] \
                 and not by_env[env]["error"]:
             return {"classification": "RESOURCE_BOUND",
                     "mechanism": base["mechanism"],
+                    "mechanism_hypothesis": None,
                     "passing_envelope": env}
-    top = by_env[top_env]
-    if top["content_empty"]:
-        mechanism = (f"fails at every envelope on the ladder; at "
-                     f"the top envelope ({top_env}): "
-                     f"{top['mechanism']}")
-    else:
-        mechanism = (f"fails at every envelope on the ladder, "
-                     f"including on content delivered at the top "
-                     f"envelope ({top_env}): {top['mechanism']}")
-    return {"classification": "BEHAVIOUR", "mechanism": mechanism,
+    delivered = [r for r in rows
+                 if not r["content_empty"] and not r["error"]]
+    envs = ", ".join(str(e) for e in sorted(by_env))
+    if not delivered:
+        errored = [r["envelope_max_tokens"] for r in rows
+                   if r["error"]]
+        mechanism = (
+            f"no content delivered at any envelope on the ladder "
+            f"({envs}); the probe passed at no envelope")
+        if errored:
+            mechanism += (
+                f"; calls errored at envelope(s) "
+                f"{', '.join(str(e) for e in errored)}")
+        return {"classification": "NON_DELIVERY",
+                "mechanism": mechanism,
+                "mechanism_hypothesis":
+                    _non_delivery_hypothesis(rows),
+                "passing_envelope": None}
+    named = delivered[-1]
+    mechanism = (
+        f"fails at every envelope on the ladder; content was "
+        f"delivered at envelope(s) "
+        f"{', '.join(str(r['envelope_max_tokens']) for r in delivered)}"
+        f" and the frozen check failed on the delivered content "
+        f"(at {named['envelope_max_tokens']}: "
+        f"{named['mechanism']})")
+    return {"classification": "BEHAVIOUR_CONTENT",
+            "mechanism": mechanism,
+            "mechanism_hypothesis": None,
             "passing_envelope": None}
 
 
@@ -254,7 +354,7 @@ def run_diagnostic(base_url, model, delivery_id, recorded_at,
                    envelopes=DEFAULT_ENVELOPES, headers=None,
                    timeout=300, pause_s=0.0, fetch=None):
     """Run the diagnostic profile against one delivery and return
-    the ili-diagnostic/1 record. fetch is injectable for tests; the
+    the ili-diagnostic/2 record. fetch is injectable for tests; the
     default is fetch_chat_completion. Produces a record only: no
     writes, no delivery record read or touched."""
     envs = validate_envelopes(envelopes)
@@ -282,6 +382,7 @@ def run_diagnostic(base_url, model, delivery_id, recorded_at,
             "evidence_class": probes.PROBE_EVIDENCE_CLASS[p["id"]],
             "classification": c["classification"],
             "mechanism": c["mechanism"],
+            "mechanism_hypothesis": c["mechanism_hypothesis"],
             "passing_envelope": c["passing_envelope"],
             "envelopes": [
                 {"envelope_max_tokens": r["envelope_max_tokens"],

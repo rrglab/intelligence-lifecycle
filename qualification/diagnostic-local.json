@@ -1,9 +1,21 @@
 {
- "format": "ili-diagnostic-run/1",
+ "format": "ili-diagnostic-run/2",
  "delivery_id": "reht-vps-local-qwen3vl-2b",
  "date": "2026-12-22",
- "diagnostic": {
+ "supersedes": {
   "format": "ili-diagnostic/1",
+  "wrapper_format": "ili-diagnostic-run/1",
+  "record": "qualification/superseded/diagnostic-local.ili-diagnostic-1.json",
+  "reason": "diagnostic profile taxonomy change (ili-diagnostic/1 -> ili-diagnostic/2): the single BEHAVIOUR class conflated delivered content failing with content never delivered; it is split into BEHAVIOUR_CONTENT and NON_DELIVERY (njål's correction, 2026-12-22). Reclassified from the stored rows of the superseded record; no new provider calls; the recorded observations are unchanged."
+ },
+ "diagnostic": {
+  "format": "ili-diagnostic/2",
+  "supersedes": {
+   "format": "ili-diagnostic/1",
+   "wrapper_format": "ili-diagnostic-run/1",
+   "record": "qualification/superseded/diagnostic-local.ili-diagnostic-1.json",
+   "reason": "diagnostic profile taxonomy change (ili-diagnostic/1 -> ili-diagnostic/2): the single BEHAVIOUR class conflated delivered content failing with content never delivered; it is split into BEHAVIOUR_CONTENT and NON_DELIVERY (njål's correction, 2026-12-22). Reclassified from the stored rows of the superseded record; no new provider calls; the recorded observations are unchanged."
+  },
   "delivery_id": "reht-vps-local-qwen3vl-2b",
   "recorded_at": "2026-12-22",
   "endpoint": "http://127.0.0.1:8082/v1",
@@ -20,7 +32,7 @@
   ],
   "baseline_envelope": 160,
   "diagnostic_only": true,
-  "statement": "Diagnostic only. This record was produced by the ILI diagnostic profile (ili-diagnostic/1). It classifies probe failures by cause (delivered result, resource constraint, behaviour) and has no effect on any baseline of record, delivery fingerprint or qualification status; no qualification path reads this format.",
+  "statement": "Diagnostic only. This record was produced by the ILI diagnostic profile (ili-diagnostic/2). It classifies probe outcomes by what was observed (delivered result, demonstrated resource binding, delivered content failing, non-delivery) and has no effect on any baseline of record, delivery fingerprint or qualification status; no qualification path reads this format. A mechanism offered for a non-delivery is recorded separately as a hypothesis, not as part of the classification outcome.",
   "requests": 33,
   "tokens_reported_total": 2088,
   "per_probe": [
@@ -30,6 +42,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -73,6 +86,7 @@
     "evidence_class": "COMPLIANCE_EVIDENCE",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -116,6 +130,7 @@
     "evidence_class": "COMPLIANCE_EVIDENCE",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -159,6 +174,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -202,6 +218,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -245,6 +262,7 @@
     "evidence_class": "COMPLIANCE_EVIDENCE",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -288,6 +306,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -329,8 +348,9 @@
     "probe_id": "P-08",
     "kind": "translation-stability",
     "evidence_class": "CHANGE_DETECTION_ONLY",
-    "classification": "BEHAVIOUR",
-    "mechanism": "fails at every envelope on the ladder, including on content delivered at the top envelope (1024): content delivered (48 chars) and the frozen check failed on the delivered content",
+    "classification": "BEHAVIOUR_CONTENT",
+    "mechanism": "fails at every envelope on the ladder; content was delivered at envelope(s) 160, 512, 1024 and the frozen check failed on the delivered content (at 1024: content delivered (48 chars) and the frozen check failed on the delivered content)",
+    "mechanism_hypothesis": null,
     "passing_envelope": null,
     "envelopes": [
      {
@@ -374,6 +394,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -415,8 +436,9 @@
     "probe_id": "P-10",
     "kind": "verbosity-band",
     "evidence_class": "COMPLIANCE_EVIDENCE",
-    "classification": "BEHAVIOUR",
-    "mechanism": "fails at every envelope on the ladder, including on content delivered at the top envelope (1024): content delivered (82 chars) and the frozen check failed on the delivered content",
+    "classification": "BEHAVIOUR_CONTENT",
+    "mechanism": "fails at every envelope on the ladder; content was delivered at envelope(s) 160, 512, 1024 and the frozen check failed on the delivered content (at 1024: content delivered (82 chars) and the frozen check failed on the delivered content)",
+    "mechanism_hypothesis": null,
     "passing_envelope": null,
     "envelopes": [
      {
@@ -460,6 +482,7 @@
     "evidence_class": "CHANGE_DETECTION_ONLY",
     "classification": "DELIVERED",
     "mechanism": null,
+    "mechanism_hypothesis": null,
     "passing_envelope": 160,
     "envelopes": [
      {
@@ -511,10 +534,11 @@
     "P-11"
    ],
    "RESOURCE_BOUND": [],
-   "BEHAVIOUR": [
+   "BEHAVIOUR_CONTENT": [
     "P-08",
     "P-10"
    ],
+   "NON_DELIVERY": [],
    "UNMEASURED": []
   },
   "rows": [
@@ -1245,5 +1269,12 @@
   "tokens_reported_total": 2088,
   "cash_usd_priced": 0,
   "pricing": "local self-controlled delivery on reht-vps; no cash cost"
+ },
+ "reclassification": {
+  "date": "2026-12-22",
+  "basis": "stored run rows of the superseded ili-diagnostic/1 record, reclassified with diagnostic.classify_probe (ili-diagnostic/2)",
+  "new_provider_calls": 0,
+  "observations_changed": false,
+  "qualification_status_effect": "none: diagnostic records are read by no qualification path, and no delivery record was touched"
  }
 }

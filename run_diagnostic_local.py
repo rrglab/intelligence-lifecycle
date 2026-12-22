@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the ILI diagnostic profile (ili-diagnostic/1) against REHT's
+"""Run the ILI diagnostic profile (ili-diagnostic/2) against REHT's
 local delivery on reht-vps (llama.cpp, Qwen3-VL-2B-Instruct at
 127.0.0.1:8082), as the contrast case to the Salad gateway run: the
 same frozen probes across the same envelope ladder, on a delivery
@@ -10,7 +10,7 @@ distribution are not touched.
 This script runs ON REHT-VPS. No credentials are involved.
 
 Output (in the working directory on the VPS):
-  diagnostic-local.json  (ili-diagnostic-run/1 wrapper)
+  diagnostic-local.json  (ili-diagnostic-run/2 wrapper)
 """
 import json
 import sys
@@ -36,7 +36,7 @@ def main():
     rec = diagnostic.run_diagnostic(
         BASE_URL, model, DELIVERY_ID, DATE, timeout=300)
     out = {
-        "format": "ili-diagnostic-run/1",
+        "format": "ili-diagnostic-run/2",
         "delivery_id": DELIVERY_ID, "date": DATE,
         "diagnostic": rec,
         "accounting": {

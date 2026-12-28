@@ -104,6 +104,20 @@ baseline failures (P-08, P-10) are BEHAVIOUR_CONTENT, failing on
 content actually delivered at every envelope, which is what a
 behavioural failure looks like when it is one.
 
+## Verifier repair objects
+
+`repair.py` implements `ili-repair-object/1`. A verifier can return a
+claim-local repair containing source evidence, the verified value, units,
+the callable calculation and the semantic implication of the correction.
+The lifecycle is:
+
+`DETECTED -> CALCULATED -> APPLIED -> REVERIFIED -> ADMITTED`
+
+A repair cannot be admitted as reusable competence until it has passed
+independent verification and a changed-representation test. Numeric
+correction does not qualify contradictory prose; callers must run
+`semantic_consistency_check` separately. The registry is append-only.
+
 ## Contents
 
 * `ili.py`, `probes.py`, `probes.json`: the instrument (delivery

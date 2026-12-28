@@ -47,6 +47,10 @@ class TestContextLifecycle(unittest.TestCase):
                            tags=("capsule:core", "capsule-slot:identity")),
             cc.ingest_item("p", "No vendor lock-in", status="canonical",
                            tags=("capsule:core", "capsule-slot:principles")),
+            cc.ingest_item("c", "Need evidence", status="canonical",
+                           tags=("capsule:core", "capsule-slot:constraints")),
+            cc.ingest_item("f", "Clear language", status="canonical",
+                           tags=("capsule:core", "capsule-slot:preferences")),
         ]
         first = cc.project_capsule(items, workspace="personal", max_chars=100)
         second = cc.project_capsule(list(reversed(items)), workspace="personal",

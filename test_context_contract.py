@@ -54,7 +54,7 @@ class TestContextLifecycle(unittest.TestCase):
         ]
         first = cc.project_capsule(items, workspace="personal", max_chars=200)
         second = cc.project_capsule(list(reversed(items)), workspace="personal",
-                                    max_chars=100)
+                                    max_chars=200)
         self.assertEqual(first["text"], second["text"])
         self.assertEqual(first["text_sha256"], second["text_sha256"])
         self.assertTrue(first["complete"])

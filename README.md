@@ -104,29 +104,8 @@ baseline failures (P-08, P-10) are BEHAVIOUR_CONTENT, failing on
 content actually delivered at every envelope, which is what a
 behavioural failure looks like when it is one.
 
-## Adopted context contract
-
-`context_contract.py` is the memory and activation substrate for the
-ILI `memory` dimension. It adopts the useful mechanics identified in the
-Second Brain for AI review, but keeps them subordinate to REHT's evidence
-and qualification gates:
-
-* status lifecycle: `canonical`, `draft`, `deprecated`;
-* temporal validity with explicit `valid_from`, `valid_until` and `as_of`;
-* quarantine before recall for instruction-like or reserved content;
-* personal/shared workspace isolation;
-* explicit graph-edge provenance: `explicit`, `inferred`, `system`;
-* deterministic, bounded prompt capsules with fixed slots, duplicate-slot
-  refusal and a SHA-256 of the projected text.
-
-A capsule is a deterministic context projection, not qualification evidence.
-A canonical item is eligible for activation, not thereby independently
-verified competence. The module is covered by `test_context_contract.py`.
 ## Contents
 
-* `context_contract.py`: adopted context lifecycle, quarantine, workspace,
-  provenance and deterministic capsule projection.
-* `test_context_contract.py`: tests for the adopted context contract.
 * `ili.py`, `probes.py`, `probes.json`: the instrument (delivery
   record, fingerprint, change classes, qualification evidence gate,
   cost lines, behavioural probes, baseline distribution).

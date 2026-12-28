@@ -52,7 +52,7 @@ class TestContextLifecycle(unittest.TestCase):
             cc.ingest_item("f", "Clear language", status="canonical",
                            tags=("capsule:core", "capsule-slot:preferences")),
         ]
-        first = cc.project_capsule(items, workspace="personal", max_chars=100)
+        first = cc.project_capsule(items, workspace="personal", max_chars=200)
         second = cc.project_capsule(list(reversed(items)), workspace="personal",
                                     max_chars=100)
         self.assertEqual(first["text"], second["text"])
